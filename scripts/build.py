@@ -68,8 +68,8 @@ def main() -> None:
     if "--local-fonts" in sys.argv:
         font_dir = quote(relpath(ASSETS / "fonts", output.resolve().parent))
         css = f'''<style>
-@font-face {{ font-family: "Outfit"; src: url("{font_dir}/Outfit-wght.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }}
-@font-face {{ font-family: "Noto Sans SC"; src: url("{font_dir}/NotoSansSC-wght.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }}
+@font-face {{ font-family: "Outfit"; src: url("{font_dir}/Outfit-wght.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }}
+@font-face {{ font-family: "Noto Sans SC"; src: url("{font_dir}/NotoSansSC-wght.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }}
 </style>'''
         tpl = swap(tpl, "FONTS", css)
 

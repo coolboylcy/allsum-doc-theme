@@ -19,7 +19,7 @@ unzip allsum-doc-theme.zip -d ~/.claude/skills/
 
 - `assets/template.html` 包含色板、渐变、单角点阵、排版、深浅色和打印样式，以及交互组件。组件用法见 `references/components.md`。
 - `assets/figma-svg/` 收录 [Allsum 品牌规范](https://www.figma.com/design/9U988aNGY56SE5iUwQNnRx/Allsum?node-id=241-2)的原始 SVG。`assets/symbols.svg.frag` 包含环形标志、眼睛、字标和 12 款表情。可打开 `source/sheet.html` 或 `source/sheet.png` 快速查看表情。
-- `assets/fonts/` 包含 [Outfit](https://github.com/google/fonts/tree/main/ofl/outfit) 和 [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc) 的变量字体和 SIL OFL 授权文件。
+- `assets/fonts/` 包含 [Outfit](https://github.com/google/fonts/tree/main/ofl/outfit) 和 [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc) 的完整变量字体（WOFF2）和 SIL OFL 授权文件。
 - `source/charts.js` 是图表的独立源码。正式母版已内联图表脚本。
 
 ## 重建
