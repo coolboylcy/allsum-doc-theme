@@ -1,0 +1,251 @@
+<!-- Allsum 文档主题 · 示例内容（= demo.html 的正文）。新文档：复制本文件，改写三个块，再跑 scripts/build.py -->
+<doc-title>这是一个很厉害的文档 · Demo</doc-title>
+<doc-desc>11.16 投放前的取舍建议（示例数据）</doc-desc>
+<doc-cover>
+<div class="eyebrow">Demo · Cover Preview</div>
+    <h1 id="docTitle">这是一个<br><b>很厉害的</b>文档封面</h1>
+    <p class="sub">标题写结论，副标题补一句摘要。顺便：它的眼睛会跟着你的鼠标走，点一下还会转一圈。</p>
+    <div class="meta">
+      <span class="chip"><span class="dot"></span>v0.1 示例</span>
+      <span class="chip">2026-10-28</span>
+      <span class="chip">作者 · 张三</span>
+      <span class="chip warn"><span class="dot"></span>示例数据，仅演示排版</span>
+      <span class="chip brand">仅限内部</span>
+    </div>
+</doc-cover>
+<doc-body>
+<dl class="docmeta wide">
+    <div><dt>Status</dt><dd><span class="status a">待拍板</span></dd></div>
+    <div><dt>Decision by</dt><dd>11/04 周会</dd></div>
+    <div><dt>Reading</dt><dd><span class="num" id="readMin">—</span> 分钟</dd></div>
+    <div><dt>Owner</dt><dd>LBAI 用增</dd></div>
+  </dl>
+
+  <!-- 00 执行摘要 -->
+  <section class="ch" id="s0" data-toc="执行摘要">
+    <div class="kicker"><span class="no">00</span>Executive Summary</div>
+    <h2 class="action">瓶颈不在获客，而在首周价值兑现；建议先修留存、再放量</h2>
+    <div class="answer wide">
+      <canvas data-dots="tr" data-reach=".75" aria-hidden="true"></canvas>
+      <div class="tag">The Answer</div>
+      <p class="big">把 <b>60%</b> 的首月预算从买量挪到「首问 → 托付」链路，目标 D7 留存从 <b>9%</b> 提到 <b>18%</b>；D7 ≥ 15% 之前不放量。</p>
+    </div>
+    <div class="scqa wide">
+      <div><div class="k"><span>S</span><span>现状</span></div><p>11.16 起投放，首批市场 HK / SG / AE / SA / ZA，目标 12 周 10 万用户。</p></div>
+      <div><div class="k"><span>C</span><span>冲突</span></div><p>灰度里注册→首问 62%，但首问→D7 只有 9%：用户把 Allsum 当成一次性问答。</p></div>
+      <div><div class="k"><span>Q</span><span>问题</span></div><p>预算有限，先放大流量，还是先把留存修到能承接流量的水位？</p></div>
+      <div><div class="k"><span>A</span><span>答案</span></div><p>先修留存。三件事做完、D7 过 15% 再按渠道 CAC 排序放量。</p></div>
+    </div>
+    <h3>三条建议</h3>
+    <ol class="recs wide">
+      <li><div><b>首问后 24 小时内给出第一张「托付卡」</b><span>把一次性回答变成持续跟踪的任务：利率提醒、汇率区间、净资产周报。</span></div><em>D7 +4.0pt</em></li>
+      <li><div><b>上线「周一现金流周报」模板</b><span>给用户一个每周回来的固定理由，默认开启，可一键关闭。</span></div><em>D7 +2.5pt</em></li>
+      <li><div><b>放量设闸门：D7 ≥ 15% 才加预算</b><span>闸门之前只跑 CAC 最低的两个渠道，日预算封顶。</span></div><em>省 $180k</em></li>
+    </ol>
+    <div class="decide">
+      <div class="hd"><svg viewBox="0 0 121.159 120.53" fill="currentColor"><use href="#ex-curious"/></svg>需要你拍板的两件事</div>
+      <ol>
+        <li>首月预算 60% 挪到留存链路（另一个选项是 40%，见 <a href="#s4">04 方案对比</a>）。</li>
+        <li>AE / SA 两个市场的投放推迟两周，等阿语素材和本地支付文案就绪。</li>
+      </ol>
+      <div class="by"><span class="chip">决策人 A</span><span class="chip">决策人 B</span><span class="chip">决策人 C</span><span class="chip warn"><span class="dot"></span>11/04 前</span></div>
+    </div>
+  </section>
+
+  <!-- 01 诊断 -->
+  <section class="ch" id="s1" data-toc="现状诊断">
+    <div class="kicker"><span class="no">01</span>Diagnosis</div>
+    <h2 class="action">流量能进来，但 74% 的人在首问之后再没回来</h2>
+    <p class="lede">灰度两周的漏斗前半段健康，问题集中在首问之后：回答本身合格，但没有给用户留下「下次再来」的理由。</p>
+    <div class="kpis wide">
+      <div class="kpi"><div class="l">注册 → 首问</div><div class="v num">62<small>%</small></div><div class="d up num">▲ 5.0pt WoW</div><svg data-spark="48,51,55,57,62" data-color="mute"></svg></div>
+      <div class="kpi focus"><div class="l">首问 → D7 回访</div><div class="v num">9<small>%</small></div><div class="d dn num">▼ 1.0pt WoW</div><svg data-spark="11,10.5,10,10,9" data-color="focus"></svg></div>
+      <div class="kpi"><div class="l">首周人均会话</div><div class="v num">1.8</div><div class="d dn num">▼ 0.2 WoW</div><svg data-spark="2.1,2.0,2.0,1.9,1.8" data-color="mute"></svg></div>
+      <div class="kpi"><div class="l">混合 CAC</div><div class="v num"><small>$</small>24</div><div class="d up num">▼ $3 WoW</div><svg data-spark="31,29,27,27,24" data-color="mute"></svg></div>
+    </div>
+    <figure class="chart wide">
+      <div class="ct"><div><h4>首问之后是整条漏斗最大的流失点</h4><div class="unit">灰度两周用户漏斗 · 人数 · 括号内为环节转化</div></div></div>
+      <svg class="c" data-chart="funnel"><script type="application/json">{"rows":[["访问落地页",100000],["完成注册",38000],["发出首问",23600],["次日回访",6100],["D7 留存",2100]],"focus":3,"note":"最大流失：首问到次日回访流失 74%"}</script></svg>
+      <figcaption><span>来源：灰度埋点（示例数据）</span><span>口径：D7 = 首问后第 7 天有会话 <sup class="fn" data-fn="1">1</sup></span></figcaption>
+    </figure>
+    <div class="callout insight">
+      <svg class="ex" viewBox="0 0 126.857 120.53" fill="currentColor"><use href="#ex-excited"/></svg>
+      <div><div class="h">回访用户的共同点：都留下了一个「待跟踪」<small>Insight</small></div><p>D7 回访的 2,100 人里，83% 在首周设过提醒或订阅过周报；没设过的人 D7 只有 3%。<mark>留存靠的不是回答质量，而是有没有一件「没做完的事」</mark>。</p></div>
+    </div>
+    <blockquote class="voice">「问完汇率它就结束了，我不知道下次还能让它干嘛。」<cite>—— 灰度用户访谈 #07 · 香港 · 自由职业（示例）</cite></blockquote>
+    <details class="fold">
+      <summary><span class="plus"></span>口径说明：漏斗各环节怎么算<span class="meta">4 条</span></summary>
+      <div class="body">
+        <p><b>访问</b>：落地页 UV，按设备去重；<b>注册</b>：完成手机号或邮箱验证；<b>首问</b>：注册后 24 小时内发出第一条消息（chats ∪ gateway 去重）；<b>D7</b>：首问后第 7 天当日有会话。</p>
+        <p>灰度期间未区分端，安卓与 iOS 合并统计；渠道号以 Lark 映射表为准。</p>
+      </div>
+    </details>
+    <div class="so"><b>So what</b><span>获客成本已经在下降，再加预算只会把更多人送进同一个漏洞。下一节拆解漏洞的成因。</span></div>
+  </section>
+
+  <div class="band wide"><canvas data-dots="tr" data-reach=".42" aria-hidden="true"></canvas><span>Part II · Why</span></div>
+
+  <!-- 02 议题拆解 -->
+  <section class="ch" id="s2" data-toc="问题拆解">
+    <div class="kicker"><span class="no">02</span>Issue Tree</div>
+    <h2 class="action">「不回来」可以拆成三个假设，其中「没有下次的理由」已被证实</h2>
+    <p class="lede">按 MECE 拆成产品、触达、预期三个分支。点击节点可以收起或展开；高亮的是已被数据证实的分支。</p>
+    <div class="tree wide" id="tree">
+      <ul><li><div class="node root"><button aria-label="收起">−</button>为什么首问后 D7 只有 9%？</div>
+        <ul>
+          <li><div class="node hit"><button aria-label="收起">−</button>H1 产品：用完即走，没有下次的理由 <span class="status g st">已证实</span></div>
+            <ul>
+              <li><div class="node">回答结束后没有可持续跟踪的任务</div></li>
+              <li><div class="node">没有固定的回访时刻，例如每周报告</div></li>
+            </ul></li>
+          <li><div class="node"><button aria-label="收起">−</button>H2 触达：想回来，但被遗忘 <span class="status b st">验证中</span></div>
+            <ul>
+              <li><div class="node">推送默认关闭，开启率 31%</div></li>
+              <li><div class="node">邮件召回尚未上线</div></li>
+            </ul></li>
+          <li><div class="node"><button aria-label="收起">−</button>H3 预期：投放素材承诺与实际体验错位 <span class="status r st">已证伪</span></div>
+            <ul>
+              <li><div class="node">各素材组 D7 差异小于 1pt</div></li>
+            </ul></li>
+        </ul></li></ul>
+    </div>
+    <div class="tbl-wrap wide">
+      <table class="t sortable">
+        <thead><tr><th data-sort="text">假设</th><th>关键证据</th><th data-sort="num" class="r">样本</th><th data-sort="text">状态</th></tr></thead>
+        <tbody>
+          <tr><td>H1 没有下次的理由</td><td>设过提醒的用户 D7 为 27%，未设过的为 3%</td><td class="r num">23,600</td><td><span class="status g">已证实</span></td></tr>
+          <tr><td>H2 被遗忘</td><td>开启推送的用户 D7 高 6pt，但存在自选择偏差，需要 A/B</td><td class="r num">7,300</td><td><span class="status b">验证中</span></td></tr>
+          <tr><td>H3 预期错位</td><td>五组素材的 D7 在 8.4% 到 9.3% 之间</td><td class="r num">23,600</td><td><span class="status r">已证伪</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="so"><b>So what</b><span>主攻 H1，H2 用一个两周 A/B 补齐证据，H3 不再投入。</span></div>
+  </section>
+
+  <!-- 03 机会排序 -->
+  <section class="ch" id="s3" data-toc="机会排序">
+    <div class="kicker"><span class="no">03</span>Prioritisation</div>
+    <h2 class="action">八个动作里，有三个落在「影响大、投入小」的速赢区</h2>
+    <p class="lede">影响度按对 D7 的预估拉动打分，投入按人周估算，气泡大小代表覆盖用户数。悬停查看细节。</p>
+    <figure class="chart wide">
+      <div class="ct"><div><h4>影响度 × 投入矩阵</h4><div class="unit">打分 0–10 · 气泡 = 覆盖用户</div></div>
+        <div class="legend"><span><i style="background:var(--c-focus)"></i>速赢区</span><span><i style="background:var(--c-2)"></i>其他</span></div></div>
+      <svg class="c" data-chart="matrix"><script type="application/json">{"x":{"label":"投入（人周）","max":10},"y":{"label":"影响度","max":10},"split":[5,5],"quads":["速赢","战略投入","填充","暂缓"],"focusQuad":"tl","points":[["托付卡",4,8.5,23,"覆盖 23% 新用户"],["周报模板",3,7,20,"覆盖 20% 新用户"],["推送节奏",2,5.5,15],["新手引导",5.5,6,18],["渠道 A/B",3,4,9],["KOL 合作",7,5,8],["品牌官网",8,3,6],["社群运营",6,3.5,5]]}</script></svg>
+      <figcaption><span>来源：用增与产品联合打分 · 10/24 工作坊（示例）</span><span>速赢区阈值：影响度 ≥ 5，投入 ≤ 5</span></figcaption>
+    </figure>
+    <figure class="chart wide">
+      <div class="ct"><div><h4>闸门前只跑 CAC 最低的两个渠道</h4><div class="unit">灰度期各渠道 CAC · USD</div></div></div>
+      <svg class="c" data-chart="hbar"><script type="application/json">{"rows":[["Google Search",18],["Apple Search Ads",21],["Meta",24],["TikTok",27],["X",31],["KOL",42]],"sort":"asc","focusTop":2,"prefix":"$","max":45,"ref":{"value":25,"label":"闸门期上限 $25"}}</script></svg>
+      <figcaption><span>来源：Singular 归因，按 bundle id 拆分（示例）</span><span>虚线 = 闸门期 CAC 上限 $25</span></figcaption>
+    </figure>
+  </section>
+
+  <!-- 04 方案对比 -->
+  <section class="ch" id="s4" data-toc="方案对比">
+    <div class="kicker"><span class="no">04</span>Options</div>
+    <h2 class="action">「留存优先」在 12 周用户量上只少 2%，但 D7 是其他方案的两倍</h2>
+    <div class="opts wide">
+      <div class="opt"><div class="lt">OPTION A</div><div class="ttl">买量优先</div><p>预算 80% 投放，留存按原排期推进。</p>
+        <dl><dt>12 周用户</dt><dd>104k</dd><dt>D7</dt><dd>9%</dd><dt>CAC</dt><dd>$27</dd></dl></div>
+      <div class="opt rec"><span class="badge">推荐</span><div class="lt">OPTION B</div><div class="ttl">留存优先 + 放量闸门</div><p>60% 预算挪到留存链路，D7 ≥ 15% 之后再放量。</p>
+        <dl><dt>12 周用户</dt><dd>98k</dd><dt>D7</dt><dd>18%</dd><dt>CAC</dt><dd>$21</dd></dl></div>
+      <div class="opt"><div class="lt">OPTION C</div><div class="ttl">双线并行</div><p>预算对半分，两条线同时推进。</p>
+        <dl><dt>12 周用户</dt><dd>101k</dd><dt>D7</dt><dd>13%</dd><dt>CAC</dt><dd>$24</dd></dl></div>
+    </div>
+    <div class="tbl-wrap wide">
+      <table class="t">
+        <thead><tr><th>评估维度</th><th class="r">权重</th><th>A 买量</th><th>B 留存</th><th>C 并行</th></tr></thead>
+        <tbody>
+          <tr><td>12 周用户规模</td><td class="r num">25%</td><td><svg class="harvey"><use href="#harvey-4"/></svg></td><td><svg class="harvey"><use href="#harvey-3"/></svg></td><td><svg class="harvey"><use href="#harvey-4"/></svg></td></tr>
+          <tr><td>D7 留存</td><td class="r num">35%</td><td><svg class="harvey"><use href="#harvey-1"/></svg></td><td><svg class="harvey"><use href="#harvey-4"/></svg></td><td><svg class="harvey"><use href="#harvey-2"/></svg></td></tr>
+          <tr><td>资金效率</td><td class="r num">25%</td><td><svg class="harvey"><use href="#harvey-1"/></svg></td><td><svg class="harvey"><use href="#harvey-4"/></svg></td><td><svg class="harvey"><use href="#harvey-2"/></svg></td></tr>
+          <tr><td>执行风险</td><td class="r num">15%</td><td><svg class="harvey"><use href="#harvey-3"/></svg></td><td><svg class="harvey"><use href="#harvey-2"/></svg></td><td><svg class="harvey"><use href="#harvey-1"/></svg></td></tr>
+          <tr class="rec"><td><b>加权得分</b></td><td class="r"></td><td class="num">2.2</td><td class="num"><b>3.6</b></td><td class="num">2.6</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <details class="fold">
+      <summary><span class="plus"></span>为什么不选 C「双线并行」<span class="meta">反方观点</span></summary>
+      <div class="body"><p>并行看起来稳妥，但两条线都拿不到足够的资源：留存功能晚 3 周上线，而这 3 周买来的用户仍然流进 9% 的漏斗。真正的风险不是「少投了」，而是在错的水位上「多投了」。</p></div>
+    </details>
+  </section>
+
+  <!-- 05 财务测算 -->
+  <section class="ch" id="s5" data-toc="影响测算">
+    <div class="kicker"><span class="no">05</span>Impact</div>
+    <h2 class="action">四个动作合计把 D7 从 9% 拉到 18%，托付卡贡献接近一半</h2>
+    <figure class="chart wide">
+      <div class="ct"><div><h4>D7 留存拉动拆解</h4><div class="unit">百分点 · 基于灰度 A/B 外推</div></div></div>
+      <svg class="c" data-chart="waterfall"><script type="application/json">{"steps":[["现状",9,"total"],["托付卡",4],["周报模板",2.5],["推送节奏",1.5],["新手引导",1.5],["渠道结构",-0.5],["目标",18,"total"]],"unit":"%","focus":1,"note":"托付卡贡献 44%","max":20}</script></svg>
+      <figcaption><span>来源：用增测算模型 v0.3（示例）</span><span>各动作效果按 0.8 折扣防止重复计算 <sup class="fn" data-fn="2">2</sup></span></figcaption>
+    </figure>
+    <figure class="chart wide">
+      <div class="ct"><div><h4>基准情景下第 12 周累计用户约 9.8 万，略低于 10 万目标</h4><div class="unit">累计注册用户 · 千人</div></div></div>
+      <svg class="c" data-chart="line"><script type="application/json">{"x":["W1","W2","W3","W4","W5","W6","W7","W8","W9","W10","W11","W12"],"unit":"k","target":{"value":100,"label":"目标 100k"},"active":"base","series":{"cons":{"name":"保守","data":[3,6,10,14,19,24,29,35,41,47,53,60]},"base":{"name":"基准","data":[4,9,15,22,30,38,47,56,66,76,87,98]},"opt":{"name":"乐观","data":[5,11,19,28,39,51,64,78,93,109,126,144]}},"titles":{"cons":"保守情景下第 12 周只有 6 万，闸门可能要推迟两周","base":"基准情景下第 12 周累计用户约 9.8 万，略低于 10 万目标","opt":"乐观情景下第 9 周就能达到 10 万目标"}}</script></svg>
+      <figcaption><span>情景假设见下方折叠块</span><span>虚线 = 12 周 10 万目标</span></figcaption>
+    </figure>
+    <h3>敏感性：LTV / CAC 对 D7 与 CAC 的弹性</h3>
+    <div class="tbl-wrap wide"><table class="t heat" data-heat><script type="application/json">{"rowHead": "CAC ＼ D7", "rows": ["$15", "$20", "$25", "$30", "$35"], "cols": ["9%", "12%", "15%", "18%", "21%"], "values": [[2.4, 3.2, 4.0, 4.8, 5.6], [1.8, 2.4, 3.0, 3.6, 4.2], [1.44, 1.92, 2.4, 2.88, 3.36], [1.2, 1.6, 2.0, 2.4, 2.8], [1.03, 1.37, 1.71, 2.06, 2.4]], "digits": 1, "mark": {"gte": 3}, "highlight": [1, 3], "note": "● = LTV/CAC ≥ 3 · 绿框 = 方案 B 的落点（CAC $20，D7 18%）"}</script></table></div>
+    <details class="fold">
+      <summary><span class="plus"></span>情景假设<span class="meta">3 个情景 × 4 个变量</span></summary>
+      <div class="body">
+        <div class="tbl-wrap" style="margin:4px 0 0">
+          <table class="t"><thead><tr><th>变量</th><th class="r">保守</th><th class="r">基准</th><th class="r">乐观</th></tr></thead>
+          <tbody><tr><td>日预算（USD）</td><td class="r num">8k</td><td class="r num">12k</td><td class="r num">15k</td></tr>
+          <tr><td>混合 CAC</td><td class="r num">$28</td><td class="r num">$21</td><td class="r num">$18</td></tr>
+          <tr><td>D7 留存</td><td class="r num">12%</td><td class="r num">18%</td><td class="r num">22%</td></tr>
+          <tr><td>自然增长占比</td><td class="r num">10%</td><td class="r num">18%</td><td class="r num">25%</td></tr></tbody></table>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 06 路线图 -->
+  <section class="ch" id="s6" data-toc="路线图">
+    <div class="kicker"><span class="no">06</span>Roadmap</div>
+    <h2 class="action">八周分两段：前四周修留存，第五周看闸门再决定放量</h2>
+    <div class="gantt wide" data-gantt><script type="application/json">{"cols":[["W45","11/02"],["W46","11/09"],["W47","11/16"],["W48","11/23"],["W49","11/30"],["W50","12/07"],["W51","12/14"],["W52","12/21"]],"rows":[["托付卡 MVP","产品 · 李四",0,3,"f"],["周报模板","产品 · 王五",1,3,"f"],["推送节奏 A/B","用增 · 张三",2,4,""],["新手引导改版","设计 · 赵六",2,5,""],["低 CAC 渠道小流量","投放 · 孙七",2,4,""],["放量（D7 ≥ 15% 时）","投放 · 孙七",5,8,"g"]],"milestones":[[2,"11.16 上线"],[4,"闸门评审",true]],"today":{"col":0,"label":"今天 10/28"}}</script></div>
+    <div class="legend" style="margin:-14px 0 28px"><span><i style="background:var(--accent-fill)"></i>关键路径</span><span><i style="background:var(--c-2)"></i>并行事项</span><span><i style="border:1.5px dashed var(--line-2);background:transparent"></i>条件触发</span><span><i style="background:var(--ink);transform:rotate(45deg) scale(.8)"></i>里程碑</span><span><i style="background:var(--neg);width:2px"></i>今天</span></div>
+  </section>
+
+  <!-- 07 风险 -->
+  <section class="ch" id="s7" data-toc="风险与对策">
+    <div class="kicker"><span class="no">07</span>Risks</div>
+    <h2 class="action">最大的风险是托付卡的合规边界，需要在 11/06 前与法务对齐</h2>
+    <div class="callout risk">
+      <svg class="ex" viewBox="0 0 121.159 120.53" fill="currentColor"><use href="#ex-sad"/></svg>
+      <div><div class="h">托付卡不能越过「不动用资金」的红线<small>Risk</small></div><p>托付只做提醒、汇总和预填，不执行任何资金操作。文案与交互稿需要过 marketing review skill 预审，再交法务复核。</p></div>
+    </div>
+    <div class="tbl-wrap wide">
+      <table class="t sortable">
+        <thead><tr><th data-sort="text">风险</th><th data-sort="num" class="r">可能性</th><th data-sort="num" class="r">影响</th><th>对策</th><th>负责人</th><th data-sort="text">状态</th></tr></thead>
+        <tbody>
+          <tr><td>托付卡合规边界不清</td><td class="r num">3</td><td class="r num">5</td><td>先过预审 skill，再由法务复核</td><td><span class="owner"><i>张</i>张三</span></td><td><span class="status a">处理中</span></td></tr>
+          <tr><td>图形商标受阻</td><td class="r num">2</td><td class="r num">4</td><td>加字或加配饰，微调形态</td><td><span class="owner"><i>赵</i>赵六</span></td><td><span class="status b">观察</span></td></tr>
+          <tr><td>周报推送被判为骚扰</td><td class="r num">2</td><td class="r num">3</td><td>默认开启，但首次推送前二次确认</td><td><span class="owner"><i>李</i>李四</span></td><td><span class="status g">已缓解</span></td></tr>
+          <tr><td>AE / SA 素材延期</td><td class="r num">4</td><td class="r num">2</td><td>两市场整体顺延两周</td><td><span class="owner"><i>周</i>周八</span></td><td><span class="status r">需决策</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout note">
+      <svg class="ex" viewBox="0 0 121.159 120.53" fill="currentColor"><use href="#ex-peaceful"/></svg>
+      <div><div class="h">评分口径<small>Note</small></div><p>可能性与影响都按 1–5 分打分；点击表头可以排序。</p></div>
+    </div>
+  </section>
+
+  <!-- 附录 -->
+  <section class="ch" id="s8" data-toc="附录">
+    <div class="kicker"><span class="no">A</span>Appendix</div>
+    <h2 class="action">附录</h2>
+    <details class="fold"><summary><span class="plus"></span>A1 方法论：影响度怎么打分<span class="meta">3 段</span></summary><div class="body"><p>每个动作的影响度 = 覆盖用户占比 × 预估 D7 拉动 × 置信度，归一化到 0–10。置信度按证据等级取 0.4 / 0.7 / 1.0（推断 / 相关 / A/B）。</p></div></details>
+    <details class="fold"><summary><span class="plus"></span>A2 术语表<span class="meta">5 个</span></summary><div class="body"><p><b>托付卡</b>：用户交给 Allsum 持续跟踪的任务卡片。<b>闸门</b>：放量前必须达到的指标阈值。<b>D7</b>：首问后第 7 天回访。<b>CAC</b>：单个注册用户的获取成本。<b>速赢</b>：影响大、投入小的动作。</p></div></details>
+    <details class="fold"><summary><span class="plus"></span>A3 版本记录<span class="meta">v0.1 → v0.3</span></summary><div class="body"><p>v0.3（10/28）加入敏感性分析；v0.2（10/25）方案从两个增加到三个；v0.1（10/22）初稿。</p></div></details>
+    <h3>注释</h3>
+    <ol class="fnlist">
+      <li id="fn-1">D7 以首问日为 Day 0，第 7 个自然日（UTC+8）当日有任意会话即算回访。</li>
+      <li id="fn-2">四个动作覆盖的人群有重叠，直接相加会高估约 25%，因此统一乘以 0.8。</li>
+    </ol>
+  </section>
+
+  <div class="foot wide"><span>Allsum Doc Theme v0.1 · 示例内容为虚构数据，仅用于演示排版</span><span>快捷键：T 深浅色 · E 展开折叠 · 点击 logo 转一圈</span></div>
+</doc-body>

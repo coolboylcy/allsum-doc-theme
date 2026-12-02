@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>这是一个很厉害的文档 · Demo</title>
+<meta name="description" content="11.16 投放前的取舍建议（示例数据）">
+<style>
+@font-face { font-family: "Outfit"; src: url("fonts/Outfit-wght.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Noto Sans SC"; src: url("fonts/NotoSansSC-wght.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+</style>
+<style>
+/* =========================================================
+   ALLSUM DOC THEME · v0.1
+   来源：Figma「Allsum品牌设计」/品牌规范（241:2）+ #vi-extend-discussion 10/23–10/26 定稿
+   品牌色 #B5F700 · 端外延展蓝 #29557A · Outfit + 思源黑体（Noto Sans SC）
+   ========================================================= */
+:root{
+  --brand:#B5F700; --brand-rgb:181,247,0;
+  --blue:#29557A;  --blue-rgb:41,85,122;
+  --grad:linear-gradient(90deg,#B5F700 0%,#8DB33A 35%,#5F8A5A 60%,#3F6D6E 80%,#29557A 100%);
+  --amber:#F0A12E;
+  --font-en:"Outfit",system-ui,sans-serif;
+  --font-zh:"Outfit","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --r-s:6px; --r-m:12px; --r-l:20px;
+  --w-prose:740px; --w-wide:1040px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+/* 浅色（默认阅读态） */
+:root,[data-theme="light"]{
+  --bg:#F5F6F1; --surface:#FFFFFF; --surface-2:#EEF0E8; --sunken:#E8EBE1;
+  --ink:#0B0C0A; --ink-2:#464B42; --ink-3:#7F857A; --line:#DFE2D7; --line-2:#C9CEC0;
+  --accent-ink:#4D6B00;          /* 浅底上的品牌强调字色（#B5F700 不可直接做字） */
+  --accent-fill:#B5F700; --on-accent:#0B0C0A;
+  --hl:rgba(181,247,0,.42);      /* 文字荧光笔 */
+  --c-focus:#9BD400; --c-2:#29557A; --c-3:#6E8FA8; --c-mute:#C6CBBE; --c-mute-2:#DADDD3;
+  --pos:#3F7F12; --neg:#B4472E; --warn:#C27A0E;
+  --shadow:0 1px 2px rgba(11,12,10,.05),0 8px 24px rgba(11,12,10,.06);
+  --dot-on-light:1;
+}
+[data-theme="dark"]{
+  --bg:#000000; --surface:#0C0E0B; --surface-2:#141712; --sunken:#060705;
+  --ink:#F1F4EC; --ink-2:#B4BAAE; --ink-3:#7D8478; --line:#1F231C; --line-2:#2F352B;
+  --accent-ink:#B5F700; --accent-fill:#B5F700; --on-accent:#0B0C0A;
+  --hl:rgba(181,247,0,.22);
+  --c-focus:#B5F700; --c-2:#4F86B3; --c-3:#7FA3C0; --c-mute:#3A4035; --c-mute-2:#2A2F27;
+  --pos:#9FDB3A; --neg:#F07A5E; --warn:#F0A12E;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15.5px/1.75 var(--font-zh);font-feature-settings:"tnum";transition:background .3s,color .3s;overflow-x:hidden}
+a{color:inherit;text-decoration-color:var(--accent-ink);text-underline-offset:3px}
+::selection{background:var(--hl)}
+.num{font-family:var(--font-en);font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- 顶栏 ---------- */
+.topbar{position:fixed;inset:0 0 auto 0;height:56px;z-index:50;display:flex;align-items:center;gap:14px;padding:0 20px;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line);
+  transform:translateY(-100%);transition:transform .35s var(--ease)}
+.topbar.show{transform:none}
+.topbar .mark{width:26px;height:26px;color:var(--ink)}
+[data-theme="dark"] .topbar .mark{color:var(--brand)}
+.topbar .t{font:500 14px var(--font-zh);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.topbar .sec{font:400 13px var(--font-zh);color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .sp{flex:1}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--grad)}
+.seg{display:flex;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{all:unset;cursor:pointer;font:500 12.5px var(--font-zh);padding:5px 12px;border-radius:999px;color:var(--ink-2);white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.iconbtn{all:unset;cursor:pointer;width:34px;height:34px;display:grid;place-items:center;border-radius:999px;border:1px solid var(--line);color:var(--ink-2)}
+.iconbtn:hover{color:var(--ink);border-color:var(--line-2)}
+.iconbtn svg{width:16px;height:16px}
+
+/* ---------- 封面（恒为暗色 KV） ---------- */
+.cover{position:relative;min-height:100svh;background:#000;color:#F1F4EC;overflow:hidden;display:grid;place-items:center;isolation:isolate}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.cover .inner{text-align:center;padding:96px 24px 120px;max-width:980px}
+.logo-lock{display:inline-flex;flex-direction:column;align-items:center;gap:18px;color:var(--brand)}
+.mascot{width:112px;height:112px;overflow:visible;cursor:pointer}
+.mascot .ring{transform-box:fill-box;transform-origin:50% 50%}
+.mascot.spin .ring{animation:spin 1.1s var(--ease)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mascot .eyes-in{transform-box:fill-box;transform-origin:50% 50%;animation:blink 3s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+.logo-lock .wm{width:150px;height:37px}
+.cover .eyebrow{margin-top:44px;font:500 12px/1 var(--font-en);letter-spacing:.22em;text-transform:uppercase;color:#B5F700}
+.cover h1{font:300 clamp(34px,5.6vw,68px)/1.12 var(--font-zh);letter-spacing:-.01em;margin:18px 0 0}
+.cover h1 b{font-weight:500}
+.cover .sub{margin:20px auto 0;max-width:620px;font:300 17px/1.7 var(--font-zh);color:#B4BAAE}
+.cover .meta{margin-top:40px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;font:500 12px/1 var(--font-zh);padding:7px 11px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-2);background:var(--surface)}
+.cover .chip{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.14);color:#C9CFC3}
+.chip.brand{background:var(--brand);color:#0B0C0A;border-color:transparent}
+.chip.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,transparent);background:color-mix(in srgb,var(--warn) 8%,transparent)}
+.chip .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.scrollhint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font:400 12px var(--font-en);color:#7D8478;letter-spacing:.14em;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scrollhint i{width:1px;height:28px;background:linear-gradient(#B5F700,transparent);animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- 版式骨架 ---------- */
+.shell{display:grid;grid-template-columns:232px minmax(0,1fr);gap:56px;max-width:1240px;margin:0 auto;padding:56px 28px 120px}
+.toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:13.5px}
+.toc .lbl{font:500 11px var(--font-en);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.toc a{display:flex;gap:10px;padding:7px 0 7px 14px;margin-left:-1px;border-left:2px solid transparent;text-decoration:none;color:var(--ink-3);line-height:1.45;transition:color .2s,border-color .2s}
+.toc a .n{font:500 12px var(--font-en);min-width:18px;opacity:.7}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);border-left-color:var(--accent-fill);font-weight:500}
+.toc .tools{margin-top:22px;display:flex;flex-direction:column;gap:6px}
+.toc .tools button{all:unset;cursor:pointer;font:400 12.5px var(--font-zh);color:var(--ink-3);display:flex;align-items:center;gap:8px}
+.toc .tools button:hover{color:var(--ink)}
+.toc .tools kbd{font:500 10.5px var(--font-en);border:1px solid var(--line-2);border-radius:4px;padding:1px 5px;color:var(--ink-3)}
+main{min-width:0}
+.doc>*:not(section),section.ch>*{max-width:var(--w-prose)}
+.doc .wide,.doc>.band{max-width:var(--w-wide)}
+
+/* ---------- 文档头信息条 ---------- */
+.docmeta{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface);overflow:hidden;margin-bottom:56px}
+.docmeta div{padding:14px 16px;border-right:1px solid var(--line)}
+.docmeta div:last-child{border-right:0}
+.docmeta dt{font:500 11px var(--font-en);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.docmeta dd{margin:4px 0 0;font:500 14px var(--font-zh)}
+
+/* ---------- 章节 & 行动标题 ---------- */
+section.ch{padding-top:8px;margin-bottom:88px}
+.kicker{display:flex;align-items:center;gap:10px;font:500 12px var(--font-en);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);margin-bottom:14px}
+.kicker .no{display:inline-grid;place-items:center;min-width:30px;height:22px;padding:0 7px;border-radius:999px;background:var(--ink);color:var(--bg);letter-spacing:0;font-size:12px}
+h2.action{position:relative;font:500 clamp(24px,2.6vw,31px)/1.32 var(--font-zh);letter-spacing:-.005em;margin:0 0 18px;text-wrap:balance}
+h2.action .anchor{position:absolute;left:-30px;top:4px;opacity:0;text-decoration:none;color:var(--ink-3);font:400 20px var(--font-en);transition:opacity .2s}
+h2.action:hover .anchor{opacity:1}
+.lede{font:300 18px/1.75 var(--font-zh);color:var(--ink-2);margin:0 0 28px}
+h3{font:500 18px/1.45 var(--font-zh);margin:40px 0 10px}
+p{margin:0 0 16px}
+mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;padding:0 1px}
+strong{font-weight:500}
+.so{display:flex;gap:14px;align-items:flex-start;border-top:1px solid var(--line);padding-top:16px;margin-top:28px;color:var(--ink-2);font-size:14.5px}
+.so b{flex:none;font:600 11px var(--font-en);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);background:var(--accent-fill);color:var(--on-accent);padding:4px 8px;border-radius:4px;margin-top:2px}
+
+/* ---------- 答案先行 / SCQA ---------- */
+.answer{position:relative;background:#000;color:#F1F4EC;border-radius:var(--r-l);padding:34px 36px 30px;overflow:hidden;isolation:isolate;margin-bottom:22px}
+.answer canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.85}
+.answer .tag{font:500 11px var(--font-en);letter-spacing:.2em;text-transform:uppercase;color:#B5F700}
+.answer p.big{font:300 clamp(20px,2.3vw,26px)/1.55 var(--font-zh);margin:12px 0 0;max-width:780px}
+.answer p.big b{font-weight:500;color:#B5F700}
+.scqa{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 28px}
+.scqa>div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:16px 16px 14px}
+.scqa .k{display:flex;align-items:center;justify-content:space-between;font:600 12px var(--font-en);letter-spacing:.12em;color:var(--ink-3)}
+.scqa .k span:last-child{font:400 12px var(--font-zh);letter-spacing:0}
+.scqa p{margin:8px 0 0;font-size:14px;line-height:1.65}
+.scqa>div:last-child{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scqa>div:last-child .k{color:var(--accent-fill)}
+[data-theme="dark"] .scqa>div:last-child{background:var(--brand);color:#0B0C0A}
+[data-theme="dark"] .scqa>div:last-child .k{color:#0B0C0A}
+.recs{counter-reset:r;list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}
+.recs li{counter-increment:r;display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:16px 18px}
+.recs li::before{content:counter(r,decimal-leading-zero);font:300 26px/1 var(--font-en);color:var(--accent-ink)}
+.recs li b{display:block;font-weight:500;font-size:15.5px}
+.recs li span{color:var(--ink-2);font-size:14px}
+.recs li em{font-style:normal;font:500 13px var(--font-en);color:var(--ink);white-space:nowrap;align-self:center;background:var(--surface-2);padding:4px 10px;border-radius:999px}
+
+/* ---------- 决策框 ---------- */
+.decide{border:1.5px solid var(--ink);border-radius:var(--r-m);padding:18px 20px;background:var(--surface);position:relative}
+.decide .hd{display:flex;align-items:center;gap:10px;font:500 15px var(--font-zh);margin-bottom:10px}
+.decide .hd svg{width:26px;height:26px;color:var(--ink)}
+[data-theme="dark"] .decide .hd svg{color:var(--brand)}
+.decide ol{margin:0;padding-left:20px}
+.decide li{margin:6px 0}
+.decide .by{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+/* ---------- KPI ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 28px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:16px 16px 12px;min-width:0}
+.kpi .l{font-size:12.5px;color:var(--ink-3)}
+.kpi .v{font:300 34px/1.15 var(--font-en);margin-top:6px;letter-spacing:-.02em}
+.kpi .v small{font-size:15px;color:var(--ink-3);margin-left:2px}
+.kpi .d{font:500 12px var(--font-en);margin-top:4px}
+.kpi .d.up{color:var(--pos)} .kpi .d.dn{color:var(--neg)}
+.kpi svg{display:block;width:100%;height:30px;margin-top:8px}
+.kpi.focus{border-color:var(--ink)}
+
+/* ---------- 图表容器 ---------- */
+figure.chart{margin:12px 0 30px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:22px 22px 14px}
+figure.chart .ct{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:6px}
+figure.chart h4{margin:0;font:500 15.5px/1.45 var(--font-zh)}
+figure.chart .unit{font-size:12.5px;color:var(--ink-3);margin-top:2px}
+figure.chart svg.c{display:block;width:100%;height:auto;overflow:visible}
+figure.chart figcaption{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;border-top:1px dashed var(--line);margin-top:12px;padding-top:10px;font-size:12px;color:var(--ink-3)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.c text{font-family:var(--font-zh);fill:var(--ink-2);font-size:12px}
+.c .ax{stroke:var(--line);stroke-width:1}
+.c .gl{stroke:var(--line);stroke-dasharray:2 4}
+.c .lab-strong{fill:var(--ink);font-weight:500}
+.c .anno{fill:var(--ink);font-size:12.5px;font-weight:500}
+.c .hov{cursor:pointer;transition:opacity .2s}
+.c:has(.hov:hover) .hov:not(:hover){opacity:.45}
+.tip{position:fixed;z-index:90;pointer-events:none;background:var(--ink);color:var(--bg);font:400 12.5px/1.55 var(--font-zh);padding:9px 12px;border-radius:8px;max-width:260px;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;box-shadow:var(--shadow)}
+.tip.on{opacity:1;transform:none}
+.tip b{font-weight:500}
+.tip .tv{font:500 15px var(--font-en)}
+
+/* 分段控制 / 情景切换 */
+.tabs{display:inline-flex;gap:2px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:3px}
+.tabs button{all:unset;cursor:pointer;font:500 12.5px var(--font-zh);padding:6px 12px;border-radius:7px;color:var(--ink-2)}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+
+/* ---------- 标注块（callout，配表情） ---------- */
+.callout{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;border-radius:var(--r-m);padding:16px 18px;margin:20px 0 26px;background:var(--surface);border:1px solid var(--line)}
+.callout svg.ex{width:40px;height:40px;color:var(--ink)}
+[data-theme="dark"] .callout svg.ex{color:var(--brand)}
+.callout .h{font:500 14.5px var(--font-zh);margin-bottom:2px;display:flex;align-items:center;gap:8px}
+.callout .h small{font:600 10.5px var(--font-en);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.callout p{margin:0;font-size:14.5px;color:var(--ink-2)}
+.callout.insight{background:color-mix(in srgb,var(--brand) 14%,var(--surface));border-color:color-mix(in srgb,var(--brand) 55%,var(--line))}
+.callout.risk{border-color:color-mix(in srgb,var(--warn) 50%,var(--line));background:color-mix(in srgb,var(--warn) 6%,var(--surface))}
+.callout.risk svg.ex{color:var(--warn)}
+.callout.note{background:var(--surface-2);border-color:transparent}
+.callout.data{border-left:3px solid var(--c-2)}
+
+/* ---------- 折叠块 ---------- */
+details.fold{border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface);margin:14px 0;overflow:hidden}
+details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 18px;font:500 14.5px var(--font-zh)}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary .plus{width:20px;height:20px;flex:none;border-radius:50%;border:1px solid var(--line-2);position:relative;transition:transform .3s var(--ease),background .2s}
+details.fold>summary .plus::before,details.fold>summary .plus::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%)}
+details.fold>summary .plus::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s var(--ease)}
+details.fold[open]>summary .plus{background:var(--accent-fill);border-color:var(--accent-fill)}
+details.fold[open]>summary .plus::before,details.fold[open]>summary .plus::after{background:#0B0C0A}
+details.fold[open]>summary .plus::after{transform:translate(-50%,-50%) rotate(0)}
+details.fold>summary .meta{margin-left:auto;font:400 12px var(--font-zh);color:var(--ink-3)}
+details.fold>summary:hover{background:var(--surface-2)}
+details.fold .body{padding:2px 18px 18px 50px;font-size:14.5px;color:var(--ink-2)}
+details.fold .body p:last-child{margin:0}
+details.fold::details-content{block-size:0;overflow:hidden;transition:block-size .35s var(--ease),content-visibility .35s allow-discrete}
+details.fold[open]::details-content{block-size:auto}
+:root{interpolate-size:allow-keywords}
+
+/* ---------- 表格 ---------- */
+.tbl-wrap{overflow-x:auto;margin:12px 0 28px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface)}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{font:500 12px var(--font-zh);color:var(--ink-3);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line-2);white-space:nowrap;background:var(--surface-2)}
+table.t th[data-sort]{cursor:pointer;user-select:none}
+table.t th[data-sort]::after{content:"↕";margin-left:4px;opacity:.4;font-family:var(--font-en)}
+table.t th[aria-sort="ascending"]::after{content:"↑";opacity:1}
+table.t th[aria-sort="descending"]::after{content:"↓";opacity:1}
+table.t td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t tr:last-child td{border-bottom:0}
+table.t tbody tr:hover td{background:color-mix(in srgb,var(--brand) 7%,transparent)}
+table.t td.r,table.t th.r{text-align:right}
+table.t tr.rec td{background:color-mix(in srgb,var(--brand) 12%,transparent)}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;white-space:nowrap}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c-mute)}
+.status.g::before{background:var(--pos)} .status.a::before{background:var(--warn)} .status.r::before{background:var(--neg)} .status.b::before{background:var(--c-2)}
+.harvey{width:16px;height:16px;vertical-align:-3px}
+.owner{display:inline-flex;align-items:center;gap:6px;font-size:12.5px}
+.owner i{width:20px;height:20px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2);display:grid;place-items:center;font:500 10px var(--font-zh);font-style:normal}
+
+/* ---------- 议题树 ---------- */
+.tree{margin:10px 0 28px;font-size:14px}
+.tree ul{list-style:none;margin:0;padding-left:26px;position:relative}
+.tree>ul{padding-left:0}
+.tree li{position:relative;padding:4px 0}
+.tree ul ul li::before{content:"";position:absolute;left:-16px;top:0;bottom:0;border-left:1px solid var(--line-2)}
+.tree ul ul li:last-child::before{bottom:auto;height:22px}
+.tree ul ul li::after{content:"";position:absolute;left:-16px;top:22px;width:12px;border-top:1px solid var(--line-2)}
+.node{display:inline-flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;max-width:100%}
+.node.root{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:500}
+.node button{all:unset;cursor:pointer;width:18px;height:18px;border-radius:5px;display:grid;place-items:center;font:500 13px/1 var(--font-en);background:var(--surface-2);color:var(--ink)}
+.node.root button{background:rgba(255,255,255,.15);color:inherit}
+.tree li.closed>ul{display:none}
+.node .st{margin-left:4px}
+.node.hit{border-color:var(--accent-fill);box-shadow:inset 3px 0 0 var(--accent-fill)}
+
+/* ---------- 方案对比卡 ---------- */
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 24px}
+.opt{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:20px;position:relative;display:flex;flex-direction:column;gap:10px}
+.opt .ttl{font:500 16px var(--font-zh)}
+.opt .lt{font:600 11px var(--font-en);letter-spacing:.18em;color:var(--ink-3)}
+.opt p{font-size:13.5px;color:var(--ink-2);margin:0}
+.opt.rec{border:1.5px solid var(--ink);box-shadow:var(--shadow)}
+.opt.rec .badge{position:absolute;top:-11px;right:16px;background:var(--brand);color:#0B0C0A;font:600 11px var(--font-zh);padding:4px 10px;border-radius:999px}
+.opt dl{display:grid;grid-template-columns:1fr auto;gap:6px 10px;margin:4px 0 0;font-size:13px}
+.opt dt{color:var(--ink-3)} .opt dd{margin:0;font:500 13px var(--font-en);text-align:right}
+
+/* ---------- 引言 ---------- */
+blockquote.voice{margin:24px 0;padding:4px 0 4px 22px;border-left:3px solid var(--accent-fill);font:300 19px/1.7 var(--font-zh);color:var(--ink)}
+blockquote.voice cite{display:block;margin-top:8px;font:400 13px var(--font-zh);color:var(--ink-3);font-style:normal}
+
+/* ---------- 脚注 ---------- */
+sup.fn{font:500 10.5px var(--font-en);cursor:help;color:var(--accent-ink);padding:0 2px}
+sup.fn::before{content:"["} sup.fn::after{content:"]"}
+.fnlist{font-size:13px;color:var(--ink-3);padding-left:18px}
+.fnlist li{margin:4px 0}
+
+/* ---------- 点阵分隔 ---------- */
+.band{position:relative;height:120px;border-radius:var(--r-l);overflow:hidden;margin:0 0 72px;background:var(--bg)}
+.band canvas{position:absolute;inset:0;width:100%;height:100%}
+.band span{position:absolute;left:24px;bottom:18px;font:500 12px var(--font-en);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
+
+/* ---------- 甘特 ---------- */
+.gantt{display:grid;grid-template-columns:180px repeat(var(--gc,8),1fr);font-size:13px;border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;background:var(--surface);margin:12px 0 28px}
+.gantt>div{padding:9px 10px;border-bottom:1px solid var(--line);min-height:40px;position:relative}
+.gantt .gh{font:500 11.5px var(--font-en);color:var(--ink-3);background:var(--surface-2);text-align:center}
+.gantt .gh.l{text-align:left;font-family:var(--font-zh)}
+.gantt .gn{font-weight:500;display:flex;flex-direction:column;justify-content:center;gap:2px;line-height:1.35}
+.gantt .gn small{font-weight:400;color:var(--ink-3);font-size:11.5px}
+.gantt .bar{position:absolute;top:11px;height:18px;border-radius:999px;background:var(--c-2);z-index:1}
+.gantt .bar.f{background:var(--accent-fill)}
+.gantt .bar.g{background:transparent;border:1.5px dashed var(--line-2)}
+.gantt .ms{position:absolute;top:12px;width:14px;height:14px;background:var(--ink);transform:rotate(45deg);z-index:2}
+.gantt .now{position:absolute;top:0;bottom:0;width:0;border-left:2px solid var(--neg);z-index:3}
+.gantt .now::after{content:attr(data-label);position:absolute;bottom:4px;left:4px;font:500 10.5px var(--font-zh);color:var(--neg);white-space:nowrap}
+
+/* 热力表 */
+.heat td.v{text-align:center;font:500 13px var(--font-en);border:2px solid var(--surface)}
+
+/* ---------- 页脚 ---------- */
+.foot{border-top:1px solid var(--line);margin-top:40px;padding-top:24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-3)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);font:500 13px var(--font-zh);padding:10px 16px;border-radius:999px;opacity:0;transition:.25s;z-index:99;display:flex;gap:8px;align-items:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast svg{width:20px;height:20px;color:var(--brand)}
+
+/* ---------- 主题规范视图 ---------- */
+.spec h2.action{margin-top:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:20px}
+.card.dark{background:#000;color:#F1F4EC;border-color:#000}
+.swatch{border-radius:var(--r-m);overflow:hidden;border:1px solid var(--line);background:var(--surface);cursor:pointer}
+.swatch .chipc{height:86px}
+.swatch .info{padding:10px 12px;font-size:12.5px}
+.swatch .info b{display:block;font:500 13.5px var(--font-zh)}
+.swatch .info code{font:500 12px var(--font-en);color:var(--ink-3)}
+.typescale>div{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.typescale code{font:400 12px var(--font-en);color:var(--ink-3)}
+.exgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.exc{background:#000;color:var(--brand);border-radius:var(--r-m);padding:16px;display:flex;flex-direction:column;gap:6px;min-height:200px}
+.exc svg{width:62px;height:62px}
+.exc b{font:500 14px var(--font-en);color:#F1F4EC;margin-top:4px}
+.exc span{font-size:12px;color:#9AA095;line-height:1.5}
+.exc em{font-style:normal;font-size:11.5px;color:#B5F700;margin-top:auto;border-top:1px solid #1F231C;padding-top:8px}
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dodont .card h5{margin:0 0 8px;font:600 12px var(--font-en);letter-spacing:.16em}
+.dodont ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink-2)}
+.dodont li{margin:4px 0}
+.play{display:grid;grid-template-columns:1fr 240px;gap:12px}
+.play .stage{position:relative;height:300px;border-radius:var(--r-l);overflow:hidden;background:#000}
+.play .stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.play label{display:block;font-size:12.5px;color:var(--ink-3);margin:12px 0 4px}
+.play input[type=range]{width:100%;accent-color:#9BD400}
+.inv{columns:2;column-gap:28px;font-size:14px;padding-left:18px}
+.inv li{margin:4px 0;break-inside:avoid}
+.inv code{font:400 12px var(--font-en);color:var(--ink-3);background:var(--surface-2);padding:1px 6px;border-radius:4px}
+[hidden]{display:none!important}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1020px){
+  .shell{grid-template-columns:1fr;gap:0;padding:40px 16px 96px}
+  .toc{display:none}
+  h2.action .anchor{display:none}
+}
+@media (max-width:720px){
+  .docmeta{grid-template-columns:1fr 1fr}.docmeta div:nth-child(2){border-right:0}.docmeta div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .scqa,.kpis{grid-template-columns:1fr 1fr}
+  .opts,.grid3,.grid2,.dodont,.play{grid-template-columns:1fr}
+  .exgrid{grid-template-columns:1fr 1fr}
+  .recs li{grid-template-columns:36px 1fr}.recs li em{grid-column:2;justify-self:start}
+  .gantt{grid-template-columns:110px repeat(var(--gc,8),1fr);font-size:11px}
+  .answer{padding:26px 20px}
+  figure.chart{padding:16px 14px 10px}
+  .topbar .sec{display:none}
+  .inv{columns:1}
+  figure.chart{overflow-x:auto}
+  figure.chart svg.c{min-width:640px}
+  figure.chart .ct{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{
+  .topbar,.toc,.scrollhint,.toast,.tip,.seg,.iconbtn,.tabs{display:none!important}
+  body{background:#fff;font-size:11pt}
+  .shell{display:block;padding:0}
+  .cover{min-height:auto;height:100vh;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  section.ch{page-break-inside:auto}
+  figure.chart,.callout,.opt,.kpi,table{page-break-inside:avoid}
+  details.fold .body{display:block!important}
+  .answer,.exc,.card.dark{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ex-peaceful" viewBox="0 0 121.159 120.53"><path d="M106.829 23.73C100.899 17.49 92.149 12.01 81.779 9.37C67.889 5.83 51.4991 7.07 38.9091 15.23C29.8591 21.09 23.7591 28.06 20.2591 36.54C18.7991 40.08 17.8091 43.93 17.2691 48.05C19.7391 41.09 23.7991 34.49 29.4591 28.83C48.5491 9.74 78.4391 8.68 96.2291 26.46C97.8991 28.13 99.3991 29.9 100.729 31.76C113.379 46.58 112.949 72.58 107.369 85.7C102.339 97.54 93.2891 108.1 80.3991 113.13C72.8091 116.09 63.7691 117.64 55.7591 117.64C48.5191 117.64 41.3391 116.44 34.6591 114.05C42.7591 118.19 51.9291 120.53 61.6591 120.53C94.5191 120.53 121.159 93.89 121.159 61.03C121.159 46.77 116.909 34.34 106.839 23.73H106.829Z"/><path d="M27.6991 104.3C41.1891 112.12 61.3991 112.58 75.8891 106.55C87.4391 101.74 96.229 93 100.739 82.39C101.759 79.99 102.369 77.45 102.929 74.87C100.409 80.99 97.0291 85.95 91.9891 90.99C72.869 110.11 44.1791 106.03 31.5791 96.99C18.9791 87.95 12.7291 76.86 10.7291 67.45C5.92905 44.8 13.5991 24.52 34.819 10.77C45.4891 3.84 59.9591 0.86 74.4891 2.58C76.0191 2.76 77.5191 3 78.9991 3.28C72.8891 1.17 66.3391 0 59.509 0C26.599 0.01 -7.14095 32.03 1.31905 69.83C5.59905 88.97 18.0591 98.7 27.6991 104.29V104.3Z"/><path d="M52.269 73.5195H66.379C66.379 73.5195 60.019 79.7495 52.269 73.5195Z"/><path d="M50.689 60.7297C45.289 63.2997 39.009 63.2997 33.609 60.7297C33.339 60.5997 33.129 60.2697 33.129 59.9897V54.7897C33.129 54.5097 33.349 54.3897 33.609 54.5197C39.009 57.0897 45.289 57.0897 50.689 54.5197C50.949 54.3897 51.169 54.5097 51.169 54.7897V59.9897C51.169 60.2697 50.959 60.5997 50.689 60.7297Z"/><path d="M85.039 60.7297C79.639 63.2997 73.359 63.2997 67.959 60.7297C67.689 60.5997 67.479 60.2697 67.479 59.9897C67.479 58.2497 67.479 56.5197 67.479 54.7897C67.479 54.5097 67.689 54.3897 67.959 54.5197C73.359 57.0897 79.639 57.0897 85.039 54.5197C85.309 54.3897 85.519 54.5097 85.519 54.7897V59.9897C85.519 60.2697 85.309 60.5997 85.039 60.7297Z"/></symbol>
+<symbol id="ex-joyful" viewBox="0 0 121.159 120.53"><path d="M106.829 23.73C100.899 17.49 92.149 12.01 81.779 9.37C67.889 5.83 51.4991 7.07 38.9091 15.23C29.8591 21.09 23.7591 28.06 20.2591 36.54C18.7991 40.08 17.8091 43.93 17.2691 48.05C19.7391 41.09 23.7991 34.49 29.4591 28.83C48.5491 9.74 78.4391 8.68 96.2291 26.46C97.8991 28.13 99.3991 29.9 100.729 31.76C113.379 46.58 112.949 72.58 107.369 85.7C102.339 97.54 93.2891 108.1 80.3991 113.13C72.8091 116.09 63.7691 117.64 55.7591 117.64C48.5191 117.64 41.3391 116.44 34.6591 114.05C42.7591 118.19 51.9291 120.53 61.6591 120.53C94.5191 120.53 121.159 93.89 121.159 61.03C121.159 46.77 116.909 34.34 106.839 23.73H106.829Z"/><path d="M27.6991 104.3C41.1891 112.12 61.3991 112.58 75.8891 106.55C87.4391 101.74 96.229 93 100.739 82.39C101.759 79.99 102.369 77.45 102.929 74.87C100.409 80.99 97.0291 85.95 91.9891 90.99C72.869 110.11 44.1791 106.03 31.5791 96.99C18.9791 87.95 12.7291 76.86 10.7291 67.45C5.92905 44.8 13.5991 24.52 34.819 10.77C45.4891 3.84 59.9591 0.86 74.4891 2.58C76.0191 2.76 77.5191 3 78.9991 3.28C72.8891 1.17 66.3391 0 59.509 0C26.599 0.01 -7.14095 32.03 1.31905 69.83C5.59905 88.97 18.0591 98.7 27.6991 104.29V104.3Z"/><path d="M34.849 61.4698C34.849 58.8398 34.849 59.2098 34.849 56.5798C34.849 55.6998 35.469 54.2998 36.289 53.6098C40.899 49.6398 46.839 49.6398 51.449 53.6098C52.269 54.2998 52.889 55.6998 52.889 56.5798C52.889 59.2098 52.889 58.8398 52.889 61.4698C52.889 62.3498 52.269 62.3798 51.449 61.6898C46.839 57.7198 40.899 57.7198 36.289 61.6898C35.469 62.3798 34.849 62.3498 34.849 61.4698Z"/><path d="M69.209 61.4698C69.209 58.8398 69.209 59.2098 69.209 56.5798C69.209 55.6998 69.829 54.2998 70.649 53.6098C75.259 49.6398 81.199 49.6398 85.809 53.6098C86.629 54.2998 87.249 55.6998 87.249 56.5798C87.249 59.2098 87.249 58.8398 87.249 61.4698C87.249 62.3498 86.629 62.3798 85.809 61.6898C81.199 57.7198 75.259 57.7198 70.649 61.6898C69.829 62.3798 69.209 62.3498 69.209 61.4698Z"/></symbol>
+<symbol id="ex-happy" viewBox="0 0 121.159 120.53"><path d="M106.829 23.73C100.899 17.49 92.149 12.01 81.779 9.37C67.889 5.83 51.4991 7.07 38.9091 15.23C29.8591 21.09 23.7591 28.06 20.2591 36.54C18.7991 40.08 17.8091 43.93 17.2691 48.05C19.7391 41.09 23.7991 34.49 29.4591 28.83C48.5491 9.74 78.4391 8.68 96.2291 26.46C97.8991 28.13 99.3991 29.9 100.729 31.76C113.379 46.58 112.949 72.58 107.369 85.7C102.339 97.54 93.2891 108.1 80.3991 113.13C72.8091 116.09 63.7691 117.64 55.7591 117.64C48.5191 117.64 41.3391 116.44 34.6591 114.05C42.7591 118.19 51.9291 120.53 61.6591 120.53C94.5191 120.53 121.159 93.89 121.159 61.03C121.159 46.77 116.909 34.34 106.839 23.73H106.829Z"/><path d="M27.6991 104.3C41.1891 112.12 61.3991 112.58 75.8891 106.55C87.4391 101.74 96.229 93 100.739 82.39C101.759 79.99 102.369 77.45 102.929 74.87C100.409 80.99 97.0291 85.95 91.9891 90.99C72.869 110.11 44.1791 106.03 31.5791 96.99C18.9791 87.95 12.7291 76.86 10.7291 67.45C5.92905 44.8 13.5991 24.52 34.819 10.77C45.4891 3.84 59.9591 0.86 74.4891 2.58C76.0191 2.76 77.5191 3 78.9991 3.28C72.8891 1.17 66.3391 0 59.509 0C26.599 0.01 -7.14095 32.03 1.31905 69.83C5.59905 88.97 18.0591 98.7 27.6991 104.29V104.3Z"/><path d="M53.519 63.8599H67.629C67.629 63.8599 61.269 70.9899 53.519 63.8599Z"/><path d="M34.379 51.8697C34.379 49.2397 34.379 49.6097 34.379 46.9797C34.379 46.0997 34.999 44.6997 35.819 44.0097C40.429 40.0397 46.369 40.0397 50.979 44.0097C51.799 44.6997 52.419 46.0997 52.419 46.9797C52.419 49.6097 52.419 49.2397 52.419 51.8697C52.419 52.7497 51.799 52.7797 50.979 52.0897C46.369 48.1197 40.429 48.1197 35.819 52.0897C34.999 52.7797 34.379 52.7497 34.379 51.8697Z"/><path d="M68.729 51.8697C68.729 49.2397 68.729 49.6097 68.729 46.9797C68.729 46.0997 69.349 44.6997 70.169 44.0097C74.779 40.0397 80.719 40.0397 85.329 44.0097C86.149 44.6997 86.769 46.0997 86.769 46.9797C86.769 49.6097 86.769 49.2397 86.769 51.8697C86.769 52.7497 86.149 52.7797 85.329 52.0897C80.719 48.1197 74.779 48.1197 70.169 52.0897C69.349 52.7797 68.729 52.7497 68.729 51.8697Z"/></symbol>
+<symbol id="ex-excited" viewBox="0 0 126.857 120.53"><path d="M106.829 23.73C100.899 17.49 92.149 12.01 81.779 9.37C67.889 5.83 51.4991 7.07 38.9091 15.23C29.8591 21.09 23.7591 28.06 20.2591 36.54C18.7991 40.08 17.8091 43.93 17.2691 48.05C19.7391 41.09 23.7991 34.49 29.4591 28.83C48.5491 9.74 78.4391 8.68 96.2291 26.46C97.8991 28.13 99.3991 29.9 100.729 31.76C113.379 46.58 112.949 72.58 107.369 85.7C102.339 97.54 93.2891 108.1 80.3991 113.13C72.8091 116.09 63.7691 117.64 55.7591 117.64C48.5191 117.64 41.3391 116.44 34.6591 114.05C42.7591 118.19 51.9291 120.53 61.6591 120.53C94.5191 120.53 121.159 93.89 121.159 61.03C121.159 46.77 116.909 34.34 106.839 23.73H106.829Z"/><path d="M27.6991 104.3C41.1891 112.12 61.3991 112.58 75.8891 106.55C87.4391 101.74 96.229 93 100.739 82.39C101.759 79.99 102.369 77.45 102.929 74.87C100.409 80.99 97.0291 85.95 91.9891 90.99C72.869 110.11 44.1791 106.03 31.5791 96.99C18.9791 87.95 12.7291 76.86 10.7291 67.45C5.92905 44.8 13.5991 24.52 34.819 10.77C45.4891 3.84 59.9591 0.86 74.4891 2.58C76.0191 2.76 77.5191 3 78.9991 3.28C72.8891 1.17 66.3391 0 59.509 0C26.599 0.01 -7.14095 32.03 1.31905 69.83C5.59905 88.97 18.0591 98.7 27.6991 104.29V104.3Z"/><path d="M38.509 40.0098V44.2198C38.509 44.4498 38.619 44.6598 38.809 44.7898L44.109 48.2998C44.519 48.5698 44.519 49.1598 44.109 49.4298L38.809 52.9398C38.619 53.0698 38.509 53.2798 38.509 53.5098V57.7198C38.509 58.2598 39.109 58.5898 39.569 58.2898L52.929 49.4298C53.339 49.1598 53.339 48.5698 52.929 48.2998L39.569 39.4398C39.119 39.1398 38.509 39.4598 38.509 40.0098Z"/><path d="M82.639 40.0098V44.2198C82.639 44.4498 82.529 44.6598 82.339 44.7898L77.039 48.2998C76.629 48.5698 76.629 49.1598 77.039 49.4298L82.339 52.9398C82.529 53.0698 82.639 53.2798 82.639 53.5098V57.7198C82.639 58.2598 82.039 58.5898 81.579 58.2898L68.219 49.4298C67.809 49.1598 67.809 48.5698 68.219 48.2998L81.579 39.4398C82.029 39.1398 82.639 39.4598 82.639 40.0098Z"/><path d="M49.2891 63.25H71.8591C71.8591 63.25 69.4591 71.1 60.5691 71.1C51.6791 71.1 49.2791 63.25 49.2791 63.25H49.2891Z"/><path d="M122.499 0.00984365C119.479 -0.140156 117.329 2.18984 116.559 3.17984C116.399 3.38984 116.089 3.38984 115.929 3.17984C115.159 2.18984 112.999 -0.140156 109.989 0.00984365C106.679 0.169844 104.009 3.49984 106.769 8.56984C109.289 13.1998 113.879 16.2198 115.579 17.2298C115.989 17.4698 116.499 17.4698 116.899 17.2298C118.609 16.2198 123.189 13.1998 125.709 8.56984C128.469 3.49984 125.799 0.169844 122.489 0.00984365H122.499Z"/></symbol>
+<symbol id="ex-guilty" viewBox="0 0 121.159 120.53"><path d="M106.829 23.73C100.899 17.49 92.149 12.01 81.779 9.37C67.889 5.83 51.4991 7.07 38.9091 15.23C29.8591 21.09 23.7591 28.06 20.2591 36.54C18.7991 40.08 17.8091 43.93 17.2691 48.05C19.7391 41.09 23.7991 34.49 29.4591 28.83C48.5491 9.74 78.4391 8.68 96.2291 26.46C97.8991 28.13 99.3991 29.9 100.729 31.76C113.379 46.58 112.949 72.58 107.369 85.7C102.339 97.54 93.2891 108.1 80.3991 113.13C72.8091 116.09 63.7691 117.64 55.7591 117.64C48.5191 117.64 41.3391 116.44 34.6591 114.05C42.7591 118.19 51.9291 120.53 61.6591 120.53C94.5191 120.53 121.159 93.89 121.159 61.03C121.159 46.77 116.909 34.34 106.839 23.73H106.829Z"/><path d="M27.6991 104.3C41.1891 112.12 61.3991 112.58 75.8891 106.55C87.4391 101.74 96.229 93 100.739 82.39C101.759 79.99 102.369 77.45 102.929 74.87C100.409 80.99 97.0291 85.95 91.9891 90.99C72.869 110.11 44.1791 106.03 31.5791 96.99C18.9791 87.95 12.7291 76.86 10.7291 67.45C5.92905 44.8 13.5991 24.52 34.819 10.77C45.4891 3.84 59.9591 0.86 74.4891 2.58C76.0191 2.76 77.5191 3 78.9991 3.28C72.8891 1.17 66.3391 0 59.509 0C26.599 0.01 -7.14095 32.03 1.31905 69.83C5.59905 88.97 18.0591 98.7 27.6991 104.29V104.3Z"/><path d="M98.849 46.6296C98.859 41.1996 93.109 32.3896 93.109 32.3896C93.109 32.3896 87.359 41.1996 87.369 46.6296C87.369 46.7396 87.349 46.8396 87.349 46.9496C87.349 50.1296 89.929 52.6996 93.099 52.6996C96.269 52.6996 98.849 50.1196 98.849 46.9496C98.849 46.8396 98.839 46.7396 98.829 46.6296H98.849Z"/><path d="M49.759 69.8296V55.6296C49.759 54.7496 49.049 54.0396 48.169 54.0396H40.279C39.399 54.0396 38.689 54.7496 38.689 55.6296V67.6395L49.769 69.8195L49.759 69.8296Z"/><path d="M71.389 69.8296V55.6296C71.389 54.7496 72.099 54.0396 72.979 54.0396H80.869C81.749 54.0396 82.459 54.7496 82.459 55.6296V67.6395L71.379 69.8195L71.389 69.8296Z"/><path d="M71.389 85.3195C74.6585 85.3195 77.309 83.8018 77.309 81.9296C77.309 80.0573 74.6585 78.5396 71.389 78.5396C68.1195 78.5396 65.469 80.0573 65.469 81.9296C65.469 83.8018 68.1195 85.3195 71.389 85.3195Z"/></symbol>
+<symbol id="ex-curious" viewBox="0 0 121.159 120.53"><path d="M106.829 23.73C100.899 17.49 92.149 12.01 81.779 9.37C67.889 5.83 51.4991 7.07 38.9091 15.23C29.8591 21.09 23.7591 28.06 20.2591 36.54C18.7991 40.08 17.8091 43.93 17.2691 48.05C19.7391 41.09 23.7991 34.49 29.4591 28.83C48.5491 9.74 78.4391 8.68 96.2291 26.46C97.8991 28.13 99.3991 29.9 100.729 31.76C113.379 46.58 112.949 72.58 107.369 85.7C102.339 97.54 93.2891 108.1 80.3991 113.13C72.8091 116.09 63.7691 117.64 55.7591 117.64C48.5191 117.64 41.3391 116.44 34.6591 114.05C42.7591 118.19 51.9291 120.53 61.6591 120.53C94.5191 120.53 121.159 93.89 121.159 61.03C121.159 46.77 116.909 34.34 106.839 23.73H106.829Z"/><path d="M27.6991 104.3C41.1891 112.12 61.3991 112.58 75.8891 106.55C87.4391 101.74 96.229 93 100.739 82.39C101.759 79.99 102.369 77.45 102.929 74.87C100.409 80.99 97.0291 85.95 91.9891 90.99C72.869 110.11 44.1791 106.03 31.5791 96.99C18.9791 87.95 12.7291 76.86 10.7291 67.45C5.92905 44.8 13.5991 24.52 34.819 10.77C45.4891 3.84 59.9591 0.86 74.4891 2.58C76.0191 2.76 77.5191 3 78.9991 3.28C72.8891 1.17 66.3391 0 59.509 0C26.599 0.01 -7.14095 32.03 1.31905 69.83C5.59905 88.97 18.0591 98.7 27.6991 104.29V104.3Z"/><path d="M39.0591 59.4297H31.1591C30.2809 59.4297 29.5691 60.1416 29.5691 61.0197V75.8797C29.5691 76.7578 30.2809 77.4697 31.1591 77.4697H39.0591C39.9372 77.4697 40.6491 76.7578 40.6491 75.8797V61.0197C40.6491 60.1416 39.9372 59.4297 39.0591 59.4297Z"/><path d="M71.7691 59.4297H63.8691C62.9909 59.4297 62.2791 60.1416 62.2791 61.0197V75.8797C62.2791 76.7578 62.9909 77.4697 63.8691 77.4697H71.7691C72.6472 77.4697 73.3591 76.7578 73.3591 75.8797V61.0197C73.3591 60.1416 72.6472 59.4297 71.7691 59.4297Z"/><path d="M56.9291 90.7997C58.7792 90.7997 60.2791 88.9775 60.2791 86.7297C60.2791 84.4819 58.7792 82.6597 56.9291 82.6597C55.0789 82.6597 53.5791 84.4819 53.5791 86.7297C53.5791 88.9775 55.0789 90.7997 56.9291 90.7997Z"/></symbol>
+<symbol id="ex-blink" viewBox="0 0 121.159 120.53"><path d="M106.829 23.73C100.899 17.49 92.149 12.01 81.779 9.37C67.889 5.83 51.4991 7.07 38.9091 15.23C29.8591 21.09 23.7591 28.06 20.2591 36.54C18.7991 40.08 17.8091 43.93 17.2691 48.05C19.7391 41.09 23.7991 34.49 29.4591 28.83C48.5491 9.74 78.4391 8.68 96.2291 26.46C97.8991 28.13 99.3991 29.9 100.729 31.76C113.379 46.58 112.949 72.58 107.369 85.7C102.339 97.54 93.2891 108.1 80.3991 113.13C72.8091 116.09 63.7691 117.64 55.7591 117.64C48.5191 117.64 41.3391 116.44 34.6591 114.05C42.7591 118.19 51.9291 120.53 61.6591 120.53C94.5191 120.53 121.159 93.89 121.159 61.03C121.159 46.77 116.909 34.34 106.839 23.73H106.829Z"/><path d="M27.6991 104.3C41.1891 112.12 61.3991 112.58 75.8891 106.55C87.4391 101.74 96.229 93 100.739 82.39C101.759 79.99 102.369 77.45 102.929 74.87C100.409 80.99 97.0291 85.95 91.9891 90.99C72.869 110.11 44.1791 106.03 31.5791 96.99C18.9791 87.95 12.7291 76.86 10.7291 67.45C5.92905 44.8 13.5991 24.52 34.819 10.77C45.4891 3.84 59.9591 0.86 74.4891 2.58C76.0191 2.76 77.5191 3 78.9991 3.28C72.8891 1.17 66.3391 0 59.509 0C26.599 0.01 -7.14095 32.03 1.31905 69.83C5.59905 88.97 18.0591 98.7 27.6991 104.29V104.3Z"/><path d="M48.7491 58.6797H39.6891C39.1313 58.6797 38.6791 59.1319 38.6791 59.6897V60.8597C38.6791 61.4175 39.1313 61.8697 39.6891 61.8697H48.7491C49.3069 61.8697 49.7591 61.4175 49.7591 60.8597V59.6897C49.7591 59.1319 49.3069 58.6797 48.7491 58.6797Z"/><path d="M81.459 58.6797H72.399C71.8412 58.6797 71.389 59.1319 71.389 59.6897V60.8597C71.389 61.4175 71.8412 61.8697 72.399 61.8697H81.459C82.0168 61.8697 82.469 61.4175 82.469 60.8597V59.6897C82.469 59.1319 82.0168 58.6797 81.459 58.6797Z"/></symbol>
+<symbol id="ex-normal" viewBox="0 0 121.159 120.53"><path d="M106.829 23.73C100.899 17.49 92.149 12.01 81.779 9.37C67.889 5.83 51.4991 7.07 38.9091 15.23C29.8591 21.09 23.7591 28.06 20.2591 36.54C18.7991 40.08 17.8091 43.93 17.2691 48.05C19.7391 41.09 23.7991 34.49 29.4591 28.83C48.5491 9.74 78.4391 8.68 96.2291 26.46C97.8991 28.13 99.3991 29.9 100.729 31.76C113.379 46.58 112.949 72.58 107.369 85.7C102.339 97.54 93.2891 108.1 80.3991 113.13C72.8091 116.09 63.7691 117.64 55.7591 117.64C48.5191 117.64 41.3391 116.44 34.6591 114.05C42.7591 118.19 51.9291 120.53 61.6591 120.53C94.5191 120.53 121.159 93.89 121.159 61.03C121.159 46.77 116.909 34.34 106.839 23.73H106.829Z"/><path d="M27.6991 104.3C41.1891 112.12 61.3991 112.58 75.8891 106.55C87.4391 101.74 96.229 93 100.739 82.39C101.759 79.99 102.369 77.45 102.929 74.87C100.409 80.99 97.0291 85.95 91.9891 90.99C72.869 110.11 44.1791 106.03 31.5791 96.99C18.9791 87.95 12.7291 76.86 10.7291 67.45C5.92905 44.8 13.5991 24.52 34.819 10.77C45.4891 3.84 59.9591 0.86 74.4891 2.58C76.0191 2.76 77.5191 3 78.9991 3.28C72.8891 1.17 66.3391 0 59.509 0C26.599 0.01 -7.14095 32.03 1.31905 69.83C5.59905 88.97 18.0591 98.7 27.6991 104.29V104.3Z"/><g transform="translate(38.68 51)"><path d="M9.49 0H1.59C0.711867 0 0 0.711867 0 1.59V16.45C0 17.3281 0.711867 18.04 1.59 18.04H9.49C10.3681 18.04 11.08 17.3281 11.08 16.45V1.59C11.08 0.711867 10.3681 0 9.49 0Z"/><path d="M42.21 0H34.31C33.4319 0 32.72 0.711867 32.72 1.59V16.45C32.72 17.3281 33.4319 18.04 34.31 18.04H42.21C43.0881 18.04 43.8 17.3281 43.8 16.45V1.59C43.8 0.711867 43.0881 0 42.21 0Z"/></g></symbol>
+<symbol id="ex-tired" viewBox="0 0 121.159 120.53"><path d="M106.829 23.73C100.899 17.49 92.149 12.01 81.779 9.37C67.889 5.83 51.4991 7.07 38.9091 15.23C29.8591 21.09 23.7591 28.06 20.2591 36.54C18.7991 40.08 17.8091 43.93 17.2691 48.05C19.7391 41.09 23.7991 34.49 29.4591 28.83C48.5491 9.74 78.4391 8.68 96.2291 26.46C97.8991 28.13 99.3991 29.9 100.729 31.76C113.379 46.58 112.949 72.58 107.369 85.7C102.339 97.54 93.2891 108.1 80.3991 113.13C72.8091 116.09 63.7691 117.64 55.7591 117.64C48.5191 117.64 41.3391 116.44 34.6591 114.05C42.7591 118.19 51.9291 120.53 61.6591 120.53C94.5191 120.53 121.159 93.89 121.159 61.03C121.159 46.77 116.909 34.34 106.839 23.73H106.829Z"/><path d="M27.6991 104.3C41.1891 112.12 61.3991 112.58 75.8891 106.55C87.4391 101.74 96.229 93 100.739 82.39C101.759 79.99 102.369 77.45 102.929 74.87C100.409 80.99 97.0291 85.95 91.9891 90.99C72.869 110.11 44.1791 106.03 31.5791 96.99C18.9791 87.95 12.7291 76.86 10.7291 67.45C5.92905 44.8 13.5991 24.52 34.819 10.77C45.4891 3.84 59.9591 0.86 74.4891 2.58C76.0191 2.76 77.5191 3 78.9991 3.28C72.8891 1.17 66.3391 0 59.509 0C26.599 0.01 -7.14095 32.03 1.31905 69.83C5.59905 88.97 18.0591 98.7 27.6991 104.29V104.3Z"/><g transform="translate(38.68 52.7)"><path d="M0.0100021 4.97V14.76C0.0100021 15.64 0.720002 16.35 1.6 16.35H9.49C10.37 16.35 11.08 15.64 11.08 14.76V0L0 4.97H0.0100021Z"/><path d="M32.72 0V14.76C32.72 15.64 33.43 16.35 34.31 16.35H42.2C43.08 16.35 43.79 15.64 43.79 14.76V4.97L32.71 0H32.72Z"/></g></symbol>
+<symbol id="ex-sad" viewBox="0 0 121.159 120.53"><path d="M106.829 23.73C100.899 17.49 92.149 12.01 81.779 9.37C67.889 5.83 51.4991 7.07 38.9091 15.23C29.8591 21.09 23.7591 28.06 20.2591 36.54C18.7991 40.08 17.8091 43.93 17.2691 48.05C19.7391 41.09 23.7991 34.49 29.4591 28.83C48.5491 9.74 78.4391 8.68 96.2291 26.46C97.8991 28.13 99.3991 29.9 100.729 31.76C113.379 46.58 112.949 72.58 107.369 85.7C102.339 97.54 93.2891 108.1 80.3991 113.13C72.8091 116.09 63.7691 117.64 55.7591 117.64C48.5191 117.64 41.3391 116.44 34.6591 114.05C42.7591 118.19 51.9291 120.53 61.6591 120.53C94.5191 120.53 121.159 93.89 121.159 61.03C121.159 46.77 116.909 34.34 106.839 23.73H106.829Z"/><path d="M27.6991 104.3C41.1891 112.12 61.3991 112.58 75.8891 106.55C87.4391 101.74 96.229 93 100.739 82.39C101.759 79.99 102.369 77.45 102.929 74.87C100.409 80.99 97.0291 85.95 91.9891 90.99C72.869 110.11 44.1791 106.03 31.5791 96.99C18.9791 87.95 12.7291 76.86 10.7291 67.45C5.92905 44.8 13.5991 24.52 34.819 10.77C45.4891 3.84 59.9591 0.86 74.4891 2.58C76.0191 2.76 77.5191 3 78.9991 3.28C72.8891 1.17 66.3391 0 59.509 0C26.599 0.01 -7.14095 32.03 1.31905 69.83C5.59905 88.97 18.0591 98.7 27.6991 104.29V104.3Z"/><g transform="translate(38.68 52.7)"><path d="M0.0100021 4.97V14.76C0.0100021 15.64 0.720002 16.35 1.6 16.35H9.49C10.37 16.35 11.08 15.64 11.08 14.76V0L0 4.97H0.0100021Z"/><path d="M32.72 0V14.76C32.72 15.64 33.43 16.35 34.31 16.35H42.2C43.08 16.35 43.79 15.64 43.79 14.76V4.97L32.71 0H32.72Z"/><path d="M28.96 26.28H14.85C14.85 26.28 21.21 20.05 28.96 26.28Z"/></g></symbol>
+<symbol id="ex-surprised" viewBox="0 0 128 121"><path d="M106.829 23.7302C100.899 17.4902 92.149 12.0102 81.779 9.3702C67.889 5.8302 51.499 7.07021 38.909 15.2302C29.859 21.0902 23.759 28.0602 20.259 36.5402C18.799 40.0802 17.809 43.9302 17.269 48.0502C19.739 41.0902 23.799 34.4902 29.459 28.8302C48.549 9.7402 78.439 8.6802 96.229 26.4602C97.899 28.1302 99.399 29.9002 100.729 31.7602C113.379 46.5802 112.949 72.5802 107.369 85.7002C102.339 97.5402 93.289 108.1 80.399 113.13C72.809 116.09 63.769 117.64 55.759 117.64C48.519 117.64 41.339 116.44 34.659 114.05C42.759 118.19 51.929 120.53 61.659 120.53C94.519 120.53 121.159 93.8902 121.159 61.0302C121.159 46.7702 116.909 34.3402 106.839 23.7302H106.829Z"/><path d="M27.6991 104.3C41.1891 112.12 61.3991 112.58 75.8891 106.55C87.4391 101.74 96.229 93 100.739 82.39C101.759 79.99 102.369 77.45 102.929 74.87C100.409 80.99 97.0291 85.95 91.9891 90.99C72.869 110.11 44.1791 106.03 31.5791 96.99C18.9791 87.95 12.7291 76.86 10.7291 67.45C5.92905 44.8 13.5991 24.52 34.819 10.77C45.4891 3.84 59.9591 0.86 74.4891 2.58C76.0191 2.76 77.5191 3 78.9991 3.28C72.8891 1.17 66.3391 0 59.509 0C26.599 0.01 -7.14095 32.03 1.31905 69.83C5.59905 88.97 18.0591 98.7 27.6991 104.29V104.3Z"/><path d="M45.249 67.6798C49.7336 67.6798 53.369 63.6772 53.369 58.7398C53.369 53.8024 49.7336 49.7998 45.249 49.7998C40.7645 49.7998 37.129 53.8024 37.129 58.7398C37.129 63.6772 40.7645 67.6798 45.249 67.6798Z"/><path d="M75.8991 67.6798C80.3836 67.6798 84.0191 63.6772 84.0191 58.7398C84.0191 53.8024 80.3836 49.7998 75.8991 49.7998C71.4145 49.7998 67.7791 53.8024 67.7791 58.7398C67.7791 63.6772 71.4145 67.6798 75.8991 67.6798Z"/><path d="M60.5691 81.0296C62.4192 81.0296 63.9191 79.2074 63.9191 76.9596C63.9191 74.7118 62.4192 72.8896 60.5691 72.8896C58.7189 72.8896 57.2191 74.7118 57.2191 76.9596C57.2191 79.2074 58.7189 81.0296 60.5691 81.0296Z"/><path d="M126.999 11.12C124.389 10.65 120.179 9.29 118.829 8.04C117.399 6.72 115.969 3.54 115.379 0.23C115.359 0.1 115.239 0 115.109 0C114.969 0 114.859 0.1 114.839 0.23C114.259 3.54 112.819 6.72 111.389 8.04C110.039 9.29 105.829 10.64 103.219 11.12C102.829 11.19 102.829 11.75 103.219 11.82C105.829 12.29 110.039 13.65 111.389 14.9C112.819 16.21 114.249 19.4 114.839 22.7C114.859 22.83 114.979 22.93 115.109 22.93C115.249 22.93 115.359 22.83 115.379 22.7C115.969 19.4 117.399 16.22 118.829 14.9C120.179 13.65 124.389 12.3 126.999 11.82C127.389 11.75 127.389 11.19 126.999 11.12Z"/></symbol>
+<symbol id="ex-sleepy" viewBox="0 0 122 121"><path d="M106.829 23.7302C100.899 17.4902 92.149 12.0102 81.779 9.3702C67.889 5.8302 51.499 7.07021 38.909 15.2302C29.859 21.0902 23.759 28.0602 20.259 36.5402C18.799 40.0802 17.809 43.9302 17.269 48.0502C19.739 41.0902 23.799 34.4902 29.459 28.8302C48.549 9.7402 78.439 8.6802 96.229 26.4602C97.899 28.1302 99.399 29.9002 100.729 31.7602C113.379 46.5802 112.949 72.5802 107.369 85.7002C102.339 97.5402 93.289 108.1 80.399 113.13C72.809 116.09 63.769 117.64 55.759 117.64C48.519 117.64 41.339 116.44 34.659 114.05C42.759 118.19 51.929 120.53 61.659 120.53C94.519 120.53 121.159 93.8902 121.159 61.0302C121.159 46.7702 116.909 34.3402 106.839 23.7302H106.829Z"/><path d="M27.6991 104.3C41.1891 112.12 61.3991 112.58 75.8891 106.55C87.4391 101.74 96.229 93 100.739 82.39C101.759 79.99 102.369 77.45 102.929 74.87C100.409 80.99 97.0291 85.95 91.9891 90.99C72.869 110.11 44.1791 106.03 31.5791 96.99C18.9791 87.95 12.7291 76.86 10.7291 67.45C5.92905 44.8 13.5991 24.52 34.819 10.77C45.4891 3.84 59.9591 0.86 74.4891 2.58C76.0191 2.76 77.5191 3 78.9991 3.28C72.8891 1.17 66.3391 0 59.509 0C26.599 0.01 -7.14095 32.03 1.31905 69.83C5.59905 88.97 18.0591 98.7 27.6991 104.29V104.3Z"/><path d="M51.969 67.4595C46.849 71.1295 39.949 71.1295 34.839 67.4595C34.589 67.2795 34.389 66.8995 34.389 66.6195V61.4195C34.389 61.1395 34.589 61.0695 34.839 61.2495C39.959 64.9195 46.859 64.9195 51.969 61.2495C52.219 61.0695 52.419 61.1395 52.419 61.4195V66.6195C52.419 66.8995 52.219 67.2795 51.969 67.4595Z"/><path d="M86.319 67.4595C81.199 71.1295 74.299 71.1295 69.189 67.4595C68.939 67.2795 68.739 66.8995 68.739 66.6195V61.4195C68.739 61.1395 68.939 61.0695 69.189 61.2495C74.309 64.9195 81.209 64.9195 86.319 61.2495C86.569 61.0695 86.769 61.1395 86.769 61.4195V66.6195C86.769 66.8995 86.569 67.2795 86.319 67.4595Z"/><path d="M74.749 80.4398C74.749 78.0198 72.789 76.0498 70.359 76.0498C68.899 76.0498 67.609 76.7698 66.819 77.8698C64.489 81.4698 61.559 82.6298 61.559 82.6298C69.179 86.5098 72.429 84.3098 72.429 84.3098V84.2898C73.799 83.5498 74.749 82.1098 74.749 80.4398Z"/></symbol>
+<symbol id="ring" viewBox="0 0 121.159 120.53"><path d="M106.829 23.73C100.899 17.49 92.149 12.01 81.779 9.37C67.889 5.83 51.4991 7.07 38.9091 15.23C29.8591 21.09 23.7591 28.06 20.2591 36.54C18.7991 40.08 17.8091 43.93 17.2691 48.05C19.7391 41.09 23.7991 34.49 29.4591 28.83C48.5491 9.74 78.4391 8.68 96.2291 26.46C97.8991 28.13 99.3991 29.9 100.729 31.76C113.379 46.58 112.949 72.58 107.369 85.7C102.339 97.54 93.2891 108.1 80.3991 113.13C72.8091 116.09 63.7691 117.64 55.7591 117.64C48.5191 117.64 41.3391 116.44 34.6591 114.05C42.7591 118.19 51.9291 120.53 61.6591 120.53C94.5191 120.53 121.159 93.89 121.159 61.03C121.159 46.77 116.909 34.34 106.839 23.73H106.829Z"/><path d="M27.6991 104.3C41.1891 112.12 61.3991 112.58 75.8891 106.55C87.4391 101.74 96.229 93 100.739 82.39C101.759 79.99 102.369 77.45 102.929 74.87C100.409 80.99 97.0291 85.95 91.9891 90.99C72.869 110.11 44.1791 106.03 31.5791 96.99C18.9791 87.95 12.7291 76.86 10.7291 67.45C5.92905 44.8 13.5991 24.52 34.819 10.77C45.4891 3.84 59.9591 0.86 74.4891 2.58C76.0191 2.76 77.5191 3 78.9991 3.28C72.8891 1.17 66.3391 0 59.509 0C26.599 0.01 -7.14095 32.03 1.31905 69.83C5.59905 88.97 18.0591 98.7 27.6991 104.29V104.3Z"/></symbol>
+<symbol id="eyes" viewBox="0 0 43.8 18.04"><path d="M9.49 0H1.59C0.711867 0 0 0.711867 0 1.59V16.45C0 17.3281 0.711867 18.04 1.59 18.04H9.49C10.3681 18.04 11.08 17.3281 11.08 16.45V1.59C11.08 0.711867 10.3681 0 9.49 0Z"/><path d="M42.21 0H34.31C33.4319 0 32.72 0.711867 32.72 1.59V16.45C32.72 17.3281 33.4319 18.04 34.31 18.04H42.21C43.0881 18.04 43.8 17.3281 43.8 16.45V1.59C43.8 0.711867 43.0881 0 42.21 0Z"/></symbol>
+<symbol id="wordmark" viewBox="0 0 200.22 49.54"><path d="M0 48.82L19.45 1.38H23.24L42.48 48.82H37.03L20.27 6.89H22.27L5.38 48.82H0ZM8.89 36.48V32H33.71V36.48H8.89Z"/><path d="M51.3 48.82V0H56.13V48.82H51.3Z"/><path d="M67.3 48.82V0H72.13V48.82H67.3Z"/><path d="M93.22 49.51C91.47 49.51 89.79 49.27 88.19 48.79C86.58 48.31 85.12 47.63 83.81 46.76C82.5 45.89 81.36 44.85 80.4 43.66L83.5 40.49C84.79 42.05 86.25 43.21 87.88 43.97C89.51 44.73 91.34 45.11 93.36 45.11C95.52 45.11 97.21 44.7 98.43 43.87C99.65 43.04 100.26 41.89 100.26 40.42C100.26 39.04 99.82 37.96 98.95 37.18C98.08 36.4 96.96 35.78 95.61 35.32C94.25 34.86 92.82 34.41 91.3 33.98C89.78 33.54 88.33 32.99 86.96 32.33C85.58 31.66 84.47 30.73 83.62 29.54C82.77 28.34 82.35 26.78 82.35 24.85C82.35 22.92 82.8 21.41 83.69 20.06C84.59 18.7 85.87 17.65 87.55 16.89C89.23 16.13 91.22 15.75 93.51 15.75C95.95 15.75 98.15 16.19 100.13 17.06C102.11 17.93 103.69 19.22 104.89 20.92L101.79 24.02C100.83 22.78 99.62 21.82 98.17 21.16C96.72 20.49 95.1 20.16 93.31 20.16C91.24 20.16 89.67 20.56 88.59 21.37C87.51 22.18 86.97 23.22 86.97 24.51C86.97 25.8 87.41 26.73 88.28 27.44C89.15 28.15 90.27 28.73 91.62 29.16C92.97 29.6 94.41 30.03 95.93 30.47C97.45 30.91 98.9 31.48 100.27 32.19C101.65 32.9 102.76 33.87 103.61 35.09C104.46 36.31 104.89 37.95 104.89 40.02C104.89 42.92 103.84 45.23 101.75 46.95C99.66 48.67 96.82 49.54 93.23 49.54L93.22 49.51Z"/><path d="M126.73 49.51C124.11 49.51 121.77 48.9 119.7 47.68C117.63 46.46 116.01 44.8 114.84 42.68C113.67 40.56 113.08 38.08 113.08 35.23V16.4H117.98V35.02C117.98 37 118.34 38.72 119.05 40.19C119.76 41.66 120.79 42.81 122.12 43.64C123.45 44.47 124.99 44.88 126.74 44.88C129.45 44.88 131.6 43.98 133.19 42.19C134.78 40.4 135.57 38.01 135.57 35.02V16.4H140.4V35.23C140.4 38.03 139.83 40.52 138.68 42.68C137.53 44.84 135.92 46.52 133.85 47.71C131.78 48.9 129.41 49.5 126.75 49.5L126.73 49.51Z"/><path d="M150.8 48.82V16.41H155.63V48.82H150.8ZM173.07 48.82V28.96C173.07 26.29 172.26 24.17 170.66 22.58C169.05 20.99 167.03 20.2 164.59 20.2C162.94 20.2 161.43 20.56 160.07 21.27C158.71 21.98 157.63 22.98 156.83 24.27C156.03 25.56 155.62 27.1 155.62 28.89L153.41 27.99C153.41 25.51 153.96 23.35 155.06 21.51C156.16 19.67 157.65 18.25 159.51 17.23C161.37 16.22 163.48 15.71 165.82 15.71C168.16 15.71 170.18 16.22 171.99 17.23C173.81 18.24 175.25 19.67 176.33 21.51C177.41 23.35 177.95 25.53 177.95 28.06V48.82H173.05H173.07ZM195.41 48.82V28.96C195.41 26.29 194.61 24.17 193 22.58C191.39 20.99 189.35 20.2 186.86 20.2C185.25 20.2 183.77 20.56 182.41 21.27C181.05 21.98 179.97 22.98 179.17 24.27C178.36 25.56 177.96 27.1 177.96 28.89L175.06 27.99C175.2 25.51 175.85 23.35 177.02 21.51C178.19 19.67 179.73 18.25 181.64 17.23C183.55 16.22 185.65 15.71 187.95 15.71C190.25 15.71 192.33 16.22 194.19 17.23C196.05 18.24 197.52 19.67 198.6 21.51C199.68 23.35 200.22 25.53 200.22 28.06V48.82H195.39H195.41Z"/></symbol>
+
+<symbol id="harvey-0" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+<symbol id="harvey-1" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 8V1a7 7 0 0 1 7 7z" fill="currentColor"/></symbol>
+<symbol id="harvey-2" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1a7 7 0 0 1 0 14z" fill="currentColor"/></symbol>
+<symbol id="harvey-3" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 8V1a7 7 0 1 1-7 7z" fill="currentColor"/></symbol>
+<symbol id="harvey-4" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.6" fill="currentColor"/></symbol>
+</defs></svg>
+
+<!-- 顶栏 -->
+<header class="topbar" id="topbar">
+  <svg class="mark mascot" id="miniMascot" viewBox="0 0 121.159 120.53" aria-label="Allsum"></svg>
+  <div class="t">这是一个很厉害的文档 · Demo</div>
+  <div class="sec" id="curSec"></div>
+  <div class="sp"></div>
+  <div class="seg" role="group" aria-label="视图">
+    <button data-view="doc" aria-pressed="true">示例文档</button>
+    <button data-view="spec" aria-pressed="false">主题规范</button>
+  </div>
+  <button class="iconbtn" id="themeBtn" title="切换深浅色 (T)" aria-label="切换深浅色"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.2"/><path d="M8 1.8v12.4A6.2 6.2 0 0 0 8 1.8z" fill="currentColor"/></svg></button>
+  <div class="prog" id="prog"></div>
+</header>
+
+<!-- 封面 -->
+<section class="cover" id="cover">
+  <canvas id="coverDots" aria-hidden="true"></canvas>
+  <div class="inner">
+    <div class="logo-lock">
+      <svg class="mascot" id="bigMascot" viewBox="0 0 121.159 120.53" role="img" aria-label="Allsum ring eyes"></svg>
+      <svg class="wm" viewBox="0 0 200.22 49.54" fill="currentColor" aria-label="Allsum"><use href="#wordmark"/></svg>
+    </div>
+    <div class="eyebrow">Demo · Cover Preview</div>
+    <h1 id="docTitle">这是一个<br><b>很厉害的</b>文档封面</h1>
+    <p class="sub">标题写结论，副标题补一句摘要。顺便：它的眼睛会跟着你的鼠标走，点一下还会转一圈。</p>
+    <div class="meta">
+      <span class="chip"><span class="dot"></span>v0.1 示例</span>
+      <span class="chip">2026-10-28</span>
+      <span class="chip">作者 · 张三</span>
+      <span class="chip warn"><span class="dot"></span>示例数据，仅演示排版</span>
+      <span class="chip brand">仅限内部</span>
+    </div>
+
+  </div>
+  <div class="scrollhint">SCROLL<i></i></div>
+</section>
+
+<div class="shell">
+  <nav class="toc" aria-label="目录">
+    <p class="lbl">Contents</p>
+    <ol id="tocList"></ol>
+    <div class="tools">
+      <button id="expandAll"><kbd>E</kbd>展开全部折叠块</button>
+      <button id="themeBtn2"><kbd>T</kbd>切换深浅色</button>
+      <button onclick="window.print()"><kbd>⌘P</kbd>打印 / 存 PDF</button>
+    </div>
+  </nav>
+
+<main>
+<!-- ================= 示例文档 ================= -->
+<article class="doc" id="view-doc">
+<dl class="docmeta wide">
+    <div><dt>Status</dt><dd><span class="status a">待拍板</span></dd></div>
+    <div><dt>Decision by</dt><dd>11/04 周会</dd></div>
+    <div><dt>Reading</dt><dd><span class="num" id="readMin">—</span> 分钟</dd></div>
+    <div><dt>Owner</dt><dd>LBAI 用增</dd></div>
+  </dl>
+
+  <!-- 00 执行摘要 -->
+  <section class="ch" id="s0" data-toc="执行摘要">
+    <div class="kicker"><span class="no">00</span>Executive Summary</div>
+    <h2 class="action">瓶颈不在获客，而在首周价值兑现；建议先修留存、再放量</h2>
+    <div class="answer wide">
+      <canvas data-dots="tr" data-reach=".75" aria-hidden="true"></canvas>
+      <div class="tag">The Answer</div>
+      <p class="big">把 <b>60%</b> 的首月预算从买量挪到「首问 → 托付」链路，目标 D7 留存从 <b>9%</b> 提到 <b>18%</b>；D7 ≥ 15% 之前不放量。</p>
+    </div>
+    <div class="scqa wide">
+      <div><div class="k"><span>S</span><span>现状</span></div><p>11.16 起投放，首批市场 HK / SG / AE / SA / ZA，目标 12 周 10 万用户。</p></div>
+      <div><div class="k"><span>C</span><span>冲突</span></div><p>灰度里注册→首问 62%，但首问→D7 只有 9%：用户把 Allsum 当成一次性问答。</p></div>
+      <div><div class="k"><span>Q</span><span>问题</span></div><p>预算有限，先放大流量，还是先把留存修到能承接流量的水位？</p></div>
+      <div><div class="k"><span>A</span><span>答案</span></div><p>先修留存。三件事做完、D7 过 15% 再按渠道 CAC 排序放量。</p></div>
+    </div>
+    <h3>三条建议</h3>
+    <ol class="recs wide">
+      <li><div><b>首问后 24 小时内给出第一张「托付卡」</b><span>把一次性回答变成持续跟踪的任务：利率提醒、汇率区间、净资产周报。</span></div><em>D7 +4.0pt</em></li>
+      <li><div><b>上线「周一现金流周报」模板</b><span>给用户一个每周回来的固定理由，默认开启，可一键关闭。</span></div><em>D7 +2.5pt</em></li>
+      <li><div><b>放量设闸门：D7 ≥ 15% 才加预算</b><span>闸门之前只跑 CAC 最低的两个渠道，日预算封顶。</span></div><em>省 $180k</em></li>
+    </ol>
+    <div class="decide">
+      <div class="hd"><svg viewBox="0 0 121.159 120.53" fill="currentColor"><use href="#ex-curious"/></svg>需要你拍板的两件事</div>
+      <ol>
+        <li>首月预算 60% 挪到留存链路（另一个选项是 40%，见 <a href="#s4">04 方案对比</a>）。</li>
+        <li>AE / SA 两个市场的投放推迟两周，等阿语素材和本地支付文案就绪。</li>
+      </ol>
+      <div class="by"><span class="chip">决策人 A</span><span class="chip">决策人 B</span><span class="chip">决策人 C</span><span class="chip warn"><span class="dot"></span>11/04 前</span></div>
+    </div>
+  </section>
+
+  <!-- 01 诊断 -->
+  <section class="ch" id="s1" data-toc="现状诊断">
+    <div class="kicker"><span class="no">01</span>Diagnosis</div>
+    <h2 class="action">流量能进来，但 74% 的人在首问之后再没回来</h2>
+    <p class="lede">灰度两周的漏斗前半段健康，问题集中在首问之后：回答本身合格，但没有给用户留下「下次再来」的理由。</p>
+    <div class="kpis wide">
+      <div class="kpi"><div class="l">注册 → 首问</div><div class="v num">62<small>%</small></div><div class="d up num">▲ 5.0pt WoW</div><svg data-spark="48,51,55,57,62" data-color="mute"></svg></div>
+      <div class="kpi focus"><div class="l">首问 → D7 回访</div><div class="v num">9<small>%</small></div><div class="d dn num">▼ 1.0pt WoW</div><svg data-spark="11,10.5,10,10,9" data-color="focus"></svg></div>
+      <div class="kpi"><div class="l">首周人均会话</div><div class="v num">1.8</div><div class="d dn num">▼ 0.2 WoW</div><svg data-spark="2.1,2.0,2.0,1.9,1.8" data-color="mute"></svg></div>
+      <div class="kpi"><div class="l">混合 CAC</div><div class="v num"><small>$</small>24</div><div class="d up num">▼ $3 WoW</div><svg data-spark="31,29,27,27,24" data-color="mute"></svg></div>
+    </div>
+    <figure class="chart wide">
+      <div class="ct"><div><h4>首问之后是整条漏斗最大的流失点</h4><div class="unit">灰度两周用户漏斗 · 人数 · 括号内为环节转化</div></div></div>
+      <svg class="c" data-chart="funnel"><script type="application/json">{"rows":[["访问落地页",100000],["完成注册",38000],["发出首问",23600],["次日回访",6100],["D7 留存",2100]],"focus":3,"note":"最大流失：首问到次日回访流失 74%"}</script></svg>
+      <figcaption><span>来源：灰度埋点（示例数据）</span><span>口径：D7 = 首问后第 7 天有会话 <sup class="fn" data-fn="1">1</sup></span></figcaption>
+    </figure>
+    <div class="callout insight">
+      <svg class="ex" viewBox="0 0 126.857 120.53" fill="currentColor"><use href="#ex-excited"/></svg>
+      <div><div class="h">回访用户的共同点：都留下了一个「待跟踪」<small>Insight</small></div><p>D7 回访的 2,100 人里，83% 在首周设过提醒或订阅过周报；没设过的人 D7 只有 3%。<mark>留存靠的不是回答质量，而是有没有一件「没做完的事」</mark>。</p></div>
+    </div>
+    <blockquote class="voice">「问完汇率它就结束了，我不知道下次还能让它干嘛。」<cite>—— 灰度用户访谈 #07 · 香港 · 自由职业（示例）</cite></blockquote>
+    <details class="fold">
+      <summary><span class="plus"></span>口径说明：漏斗各环节怎么算<span class="meta">4 条</span></summary>
+      <div class="body">
+        <p><b>访问</b>：落地页 UV，按设备去重；<b>注册</b>：完成手机号或邮箱验证；<b>首问</b>：注册后 24 小时内发出第一条消息（chats ∪ gateway 去重）；<b>D7</b>：首问后第 7 天当日有会话。</p>
+        <p>灰度期间未区分端，安卓与 iOS 合并统计；渠道号以 Lark 映射表为准。</p>
+      </div>
+    </details>
+    <div class="so"><b>So what</b><span>获客成本已经在下降，再加预算只会把更多人送进同一个漏洞。下一节拆解漏洞的成因。</span></div>
+  </section>
+
+  <div class="band wide"><canvas data-dots="tr" data-reach=".42" aria-hidden="true"></canvas><span>Part II · Why</span></div>
+
+  <!-- 02 议题拆解 -->
+  <section class="ch" id="s2" data-toc="问题拆解">
+    <div class="kicker"><span class="no">02</span>Issue Tree</div>
+    <h2 class="action">「不回来」可以拆成三个假设，其中「没有下次的理由」已被证实</h2>
+    <p class="lede">按 MECE 拆成产品、触达、预期三个分支。点击节点可以收起或展开；高亮的是已被数据证实的分支。</p>
+    <div class="tree wide" id="tree">
+      <ul><li><div class="node root"><button aria-label="收起">−</button>为什么首问后 D7 只有 9%？</div>
+        <ul>
+          <li><div class="node hit"><button aria-label="收起">−</button>H1 产品：用完即走，没有下次的理由 <span class="status g st">已证实</span></div>
+            <ul>
+              <li><div class="node">回答结束后没有可持续跟踪的任务</div></li>
+              <li><div class="node">没有固定的回访时刻，例如每周报告</div></li>
+            </ul></li>
+          <li><div class="node"><button aria-label="收起">−</button>H2 触达：想回来，但被遗忘 <span class="status b st">验证中</span></div>
+            <ul>
+              <li><div class="node">推送默认关闭，开启率 31%</div></li>
+              <li><div class="node">邮件召回尚未上线</div></li>
+            </ul></li>
+          <li><div class="node"><button aria-label="收起">−</button>H3 预期：投放素材承诺与实际体验错位 <span class="status r st">已证伪</span></div>
+            <ul>
+              <li><div class="node">各素材组 D7 差异小于 1pt</div></li>
+            </ul></li>
+        </ul></li></ul>
+    </div>
+    <div class="tbl-wrap wide">
+      <table class="t sortable">
+        <thead><tr><th data-sort="text">假设</th><th>关键证据</th><th data-sort="num" class="r">样本</th><th data-sort="text">状态</th></tr></thead>
+        <tbody>
+          <tr><td>H1 没有下次的理由</td><td>设过提醒的用户 D7 为 27%，未设过的为 3%</td><td class="r num">23,600</td><td><span class="status g">已证实</span></td></tr>
+          <tr><td>H2 被遗忘</td><td>开启推送的用户 D7 高 6pt，但存在自选择偏差，需要 A/B</td><td class="r num">7,300</td><td><span class="status b">验证中</span></td></tr>
+          <tr><td>H3 预期错位</td><td>五组素材的 D7 在 8.4% 到 9.3% 之间</td><td class="r num">23,600</td><td><span class="status r">已证伪</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="so"><b>So what</b><span>主攻 H1，H2 用一个两周 A/B 补齐证据，H3 不再投入。</span></div>
+  </section>
+
+  <!-- 03 机会排序 -->
+  <section class="ch" id="s3" data-toc="机会排序">
+    <div class="kicker"><span class="no">03</span>Prioritisation</div>
+    <h2 class="action">八个动作里，有三个落在「影响大、投入小」的速赢区</h2>
+    <p class="lede">影响度按对 D7 的预估拉动打分，投入按人周估算，气泡大小代表覆盖用户数。悬停查看细节。</p>
+    <figure class="chart wide">
+      <div class="ct"><div><h4>影响度 × 投入矩阵</h4><div class="unit">打分 0–10 · 气泡 = 覆盖用户</div></div>
+        <div class="legend"><span><i style="background:var(--c-focus)"></i>速赢区</span><span><i style="background:var(--c-2)"></i>其他</span></div></div>
+      <svg class="c" data-chart="matrix"><script type="application/json">{"x":{"label":"投入（人周）","max":10},"y":{"label":"影响度","max":10},"split":[5,5],"quads":["速赢","战略投入","填充","暂缓"],"focusQuad":"tl","points":[["托付卡",4,8.5,23,"覆盖 23% 新用户"],["周报模板",3,7,20,"覆盖 20% 新用户"],["推送节奏",2,5.5,15],["新手引导",5.5,6,18],["渠道 A/B",3,4,9],["KOL 合作",7,5,8],["品牌官网",8,3,6],["社群运营",6,3.5,5]]}</script></svg>
+      <figcaption><span>来源：用增与产品联合打分 · 10/24 工作坊（示例）</span><span>速赢区阈值：影响度 ≥ 5，投入 ≤ 5</span></figcaption>
+    </figure>
+    <figure class="chart wide">
+      <div class="ct"><div><h4>闸门前只跑 CAC 最低的两个渠道</h4><div class="unit">灰度期各渠道 CAC · USD</div></div></div>
+      <svg class="c" data-chart="hbar"><script type="application/json">{"rows":[["Google Search",18],["Apple Search Ads",21],["Meta",24],["TikTok",27],["X",31],["KOL",42]],"sort":"asc","focusTop":2,"prefix":"$","max":45,"ref":{"value":25,"label":"闸门期上限 $25"}}</script></svg>
+      <figcaption><span>来源：Singular 归因，按 bundle id 拆分（示例）</span><span>虚线 = 闸门期 CAC 上限 $25</span></figcaption>
+    </figure>
+  </section>
+
+  <!-- 04 方案对比 -->
+  <section class="ch" id="s4" data-toc="方案对比">
+    <div class="kicker"><span class="no">04</span>Options</div>
+    <h2 class="action">「留存优先」在 12 周用户量上只少 2%，但 D7 是其他方案的两倍</h2>
+    <div class="opts wide">
+      <div class="opt"><div class="lt">OPTION A</div><div class="ttl">买量优先</div><p>预算 80% 投放，留存按原排期推进。</p>
+        <dl><dt>12 周用户</dt><dd>104k</dd><dt>D7</dt><dd>9%</dd><dt>CAC</dt><dd>$27</dd></dl></div>
+      <div class="opt rec"><span class="badge">推荐</span><div class="lt">OPTION B</div><div class="ttl">留存优先 + 放量闸门</div><p>60% 预算挪到留存链路，D7 ≥ 15% 之后再放量。</p>
+        <dl><dt>12 周用户</dt><dd>98k</dd><dt>D7</dt><dd>18%</dd><dt>CAC</dt><dd>$21</dd></dl></div>
+      <div class="opt"><div class="lt">OPTION C</div><div class="ttl">双线并行</div><p>预算对半分，两条线同时推进。</p>
+        <dl><dt>12 周用户</dt><dd>101k</dd><dt>D7</dt><dd>13%</dd><dt>CAC</dt><dd>$24</dd></dl></div>
+    </div>
+    <div class="tbl-wrap wide">
+      <table class="t">
+        <thead><tr><th>评估维度</th><th class="r">权重</th><th>A 买量</th><th>B 留存</th><th>C 并行</th></tr></thead>
+        <tbody>
+          <tr><td>12 周用户规模</td><td class="r num">25%</td><td><svg class="harvey"><use href="#harvey-4"/></svg></td><td><svg class="harvey"><use href="#harvey-3"/></svg></td><td><svg class="harvey"><use href="#harvey-4"/></svg></td></tr>
+          <tr><td>D7 留存</td><td class="r num">35%</td><td><svg class="harvey"><use href="#harvey-1"/></svg></td><td><svg class="harvey"><use href="#harvey-4"/></svg></td><td><svg class="harvey"><use href="#harvey-2"/></svg></td></tr>
+          <tr><td>资金效率</td><td class="r num">25%</td><td><svg class="harvey"><use href="#harvey-1"/></svg></td><td><svg class="harvey"><use href="#harvey-4"/></svg></td><td><svg class="harvey"><use href="#harvey-2"/></svg></td></tr>
+          <tr><td>执行风险</td><td class="r num">15%</td><td><svg class="harvey"><use href="#harvey-3"/></svg></td><td><svg class="harvey"><use href="#harvey-2"/></svg></td><td><svg class="harvey"><use href="#harvey-1"/></svg></td></tr>
+          <tr class="rec"><td><b>加权得分</b></td><td class="r"></td><td class="num">2.2</td><td class="num"><b>3.6</b></td><td class="num">2.6</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <details class="fold">
+      <summary><span class="plus"></span>为什么不选 C「双线并行」<span class="meta">反方观点</span></summary>
+      <div class="body"><p>并行看起来稳妥，但两条线都拿不到足够的资源：留存功能晚 3 周上线，而这 3 周买来的用户仍然流进 9% 的漏斗。真正的风险不是「少投了」，而是在错的水位上「多投了」。</p></div>
+    </details>
+  </section>
+
+  <!-- 05 财务测算 -->
+  <section class="ch" id="s5" data-toc="影响测算">
+    <div class="kicker"><span class="no">05</span>Impact</div>
+    <h2 class="action">四个动作合计把 D7 从 9% 拉到 18%，托付卡贡献接近一半</h2>
+    <figure class="chart wide">
+      <div class="ct"><div><h4>D7 留存拉动拆解</h4><div class="unit">百分点 · 基于灰度 A/B 外推</div></div></div>
+      <svg class="c" data-chart="waterfall"><script type="application/json">{"steps":[["现状",9,"total"],["托付卡",4],["周报模板",2.5],["推送节奏",1.5],["新手引导",1.5],["渠道结构",-0.5],["目标",18,"total"]],"unit":"%","focus":1,"note":"托付卡贡献 44%","max":20}</script></svg>
+      <figcaption><span>来源：用增测算模型 v0.3（示例）</span><span>各动作效果按 0.8 折扣防止重复计算 <sup class="fn" data-fn="2">2</sup></span></figcaption>
+    </figure>
+    <figure class="chart wide">
+      <div class="ct"><div><h4>基准情景下第 12 周累计用户约 9.8 万，略低于 10 万目标</h4><div class="unit">累计注册用户 · 千人</div></div></div>
+      <svg class="c" data-chart="line"><script type="application/json">{"x":["W1","W2","W3","W4","W5","W6","W7","W8","W9","W10","W11","W12"],"unit":"k","target":{"value":100,"label":"目标 100k"},"active":"base","series":{"cons":{"name":"保守","data":[3,6,10,14,19,24,29,35,41,47,53,60]},"base":{"name":"基准","data":[4,9,15,22,30,38,47,56,66,76,87,98]},"opt":{"name":"乐观","data":[5,11,19,28,39,51,64,78,93,109,126,144]}},"titles":{"cons":"保守情景下第 12 周只有 6 万，闸门可能要推迟两周","base":"基准情景下第 12 周累计用户约 9.8 万，略低于 10 万目标","opt":"乐观情景下第 9 周就能达到 10 万目标"}}</script></svg>
+      <figcaption><span>情景假设见下方折叠块</span><span>虚线 = 12 周 10 万目标</span></figcaption>
+    </figure>
+    <h3>敏感性：LTV / CAC 对 D7 与 CAC 的弹性</h3>
+    <div class="tbl-wrap wide"><table class="t heat" data-heat><script type="application/json">{"rowHead": "CAC ＼ D7", "rows": ["$15", "$20", "$25", "$30", "$35"], "cols": ["9%", "12%", "15%", "18%", "21%"], "values": [[2.4, 3.2, 4.0, 4.8, 5.6], [1.8, 2.4, 3.0, 3.6, 4.2], [1.44, 1.92, 2.4, 2.88, 3.36], [1.2, 1.6, 2.0, 2.4, 2.8], [1.03, 1.37, 1.71, 2.06, 2.4]], "digits": 1, "mark": {"gte": 3}, "highlight": [1, 3], "note": "● = LTV/CAC ≥ 3 · 绿框 = 方案 B 的落点（CAC $20，D7 18%）"}</script></table></div>
+    <details class="fold">
+      <summary><span class="plus"></span>情景假设<span class="meta">3 个情景 × 4 个变量</span></summary>
+      <div class="body">
+        <div class="tbl-wrap" style="margin:4px 0 0">
+          <table class="t"><thead><tr><th>变量</th><th class="r">保守</th><th class="r">基准</th><th class="r">乐观</th></tr></thead>
+          <tbody><tr><td>日预算（USD）</td><td class="r num">8k</td><td class="r num">12k</td><td class="r num">15k</td></tr>
+          <tr><td>混合 CAC</td><td class="r num">$28</td><td class="r num">$21</td><td class="r num">$18</td></tr>
+          <tr><td>D7 留存</td><td class="r num">12%</td><td class="r num">18%</td><td class="r num">22%</td></tr>
+          <tr><td>自然增长占比</td><td class="r num">10%</td><td class="r num">18%</td><td class="r num">25%</td></tr></tbody></table>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 06 路线图 -->
+  <section class="ch" id="s6" data-toc="路线图">
+    <div class="kicker"><span class="no">06</span>Roadmap</div>
+    <h2 class="action">八周分两段：前四周修留存，第五周看闸门再决定放量</h2>
+    <div class="gantt wide" data-gantt><script type="application/json">{"cols":[["W45","11/02"],["W46","11/09"],["W47","11/16"],["W48","11/23"],["W49","11/30"],["W50","12/07"],["W51","12/14"],["W52","12/21"]],"rows":[["托付卡 MVP","产品 · 李四",0,3,"f"],["周报模板","产品 · 王五",1,3,"f"],["推送节奏 A/B","用增 · 张三",2,4,""],["新手引导改版","设计 · 赵六",2,5,""],["低 CAC 渠道小流量","投放 · 孙七",2,4,""],["放量（D7 ≥ 15% 时）","投放 · 孙七",5,8,"g"]],"milestones":[[2,"11.16 上线"],[4,"闸门评审",true]],"today":{"col":0,"label":"今天 10/28"}}</script></div>
+    <div class="legend" style="margin:-14px 0 28px"><span><i style="background:var(--accent-fill)"></i>关键路径</span><span><i style="background:var(--c-2)"></i>并行事项</span><span><i style="border:1.5px dashed var(--line-2);background:transparent"></i>条件触发</span><span><i style="background:var(--ink);transform:rotate(45deg) scale(.8)"></i>里程碑</span><span><i style="background:var(--neg);width:2px"></i>今天</span></div>
+  </section>
+
+  <!-- 07 风险 -->
+  <section class="ch" id="s7" data-toc="风险与对策">
+    <div class="kicker"><span class="no">07</span>Risks</div>
+    <h2 class="action">最大的风险是托付卡的合规边界，需要在 11/06 前与法务对齐</h2>
+    <div class="callout risk">
+      <svg class="ex" viewBox="0 0 121.159 120.53" fill="currentColor"><use href="#ex-sad"/></svg>
+      <div><div class="h">托付卡不能越过「不动用资金」的红线<small>Risk</small></div><p>托付只做提醒、汇总和预填，不执行任何资金操作。文案与交互稿需要过 marketing review skill 预审，再交法务复核。</p></div>
+    </div>
+    <div class="tbl-wrap wide">
+      <table class="t sortable">
+        <thead><tr><th data-sort="text">风险</th><th data-sort="num" class="r">可能性</th><th data-sort="num" class="r">影响</th><th>对策</th><th>负责人</th><th data-sort="text">状态</th></tr></thead>
+        <tbody>
+          <tr><td>托付卡合规边界不清</td><td class="r num">3</td><td class="r num">5</td><td>先过预审 skill，再由法务复核</td><td><span class="owner"><i>张</i>张三</span></td><td><span class="status a">处理中</span></td></tr>
+          <tr><td>图形商标受阻</td><td class="r num">2</td><td class="r num">4</td><td>加字或加配饰，微调形态</td><td><span class="owner"><i>赵</i>赵六</span></td><td><span class="status b">观察</span></td></tr>
+          <tr><td>周报推送被判为骚扰</td><td class="r num">2</td><td class="r num">3</td><td>默认开启，但首次推送前二次确认</td><td><span class="owner"><i>李</i>李四</span></td><td><span class="status g">已缓解</span></td></tr>
+          <tr><td>AE / SA 素材延期</td><td class="r num">4</td><td class="r num">2</td><td>两市场整体顺延两周</td><td><span class="owner"><i>周</i>周八</span></td><td><span class="status r">需决策</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout note">
+      <svg class="ex" viewBox="0 0 121.159 120.53" fill="currentColor"><use href="#ex-peaceful"/></svg>
+      <div><div class="h">评分口径<small>Note</small></div><p>可能性与影响都按 1–5 分打分；点击表头可以排序。</p></div>
+    </div>
+  </section>
+
+  <!-- 附录 -->
+  <section class="ch" id="s8" data-toc="附录">
+    <div class="kicker"><span class="no">A</span>Appendix</div>
+    <h2 class="action">附录</h2>
+    <details class="fold"><summary><span class="plus"></span>A1 方法论：影响度怎么打分<span class="meta">3 段</span></summary><div class="body"><p>每个动作的影响度 = 覆盖用户占比 × 预估 D7 拉动 × 置信度，归一化到 0–10。置信度按证据等级取 0.4 / 0.7 / 1.0（推断 / 相关 / A/B）。</p></div></details>
+    <details class="fold"><summary><span class="plus"></span>A2 术语表<span class="meta">5 个</span></summary><div class="body"><p><b>托付卡</b>：用户交给 Allsum 持续跟踪的任务卡片。<b>闸门</b>：放量前必须达到的指标阈值。<b>D7</b>：首问后第 7 天回访。<b>CAC</b>：单个注册用户的获取成本。<b>速赢</b>：影响大、投入小的动作。</p></div></details>
+    <details class="fold"><summary><span class="plus"></span>A3 版本记录<span class="meta">v0.1 → v0.3</span></summary><div class="body"><p>v0.3（10/28）加入敏感性分析；v0.2（10/25）方案从两个增加到三个；v0.1（10/22）初稿。</p></div></details>
+    <h3>注释</h3>
+    <ol class="fnlist">
+      <li id="fn-1">D7 以首问日为 Day 0，第 7 个自然日（UTC+8）当日有任意会话即算回访。</li>
+      <li id="fn-2">四个动作覆盖的人群有重叠，直接相加会高估约 25%，因此统一乘以 0.8。</li>
+    </ol>
+  </section>
+
+  <div class="foot wide"><span>Allsum Doc Theme v0.1 · 示例内容为虚构数据，仅用于演示排版</span><span>快捷键：T 深浅色 · E 展开折叠 · 点击 logo 转一圈</span></div>
+</article>
+
+<!-- ================= 主题规范 ================= -->
+<article class="doc spec" id="view-spec" hidden>
+  <section class="ch" id="p0" data-toc="设计来源">
+    <div class="kicker"><span class="no">00</span>Source</div>
+    <h2 class="action">主题完全从 VI 延展定稿里取料，不自绘任何品牌图形</h2>
+    <p class="lede">取料范围：Figma「Allsum品牌设计」品牌规范页，以及 #vi-extend-discussion 频道 10/23–10/26 的讨论。最终方向是 OP2 点阵风格配平面 ring eyes；水晶质感已经否掉。</p>
+    <div class="tbl-wrap wide"><table class="t">
+      <thead><tr><th>元素</th><th>取自</th><th>在文档里怎么用</th></tr></thead>
+      <tbody>
+        <tr><td>Ring + eyes 图形、横版字标</td><td>Figma 品牌规范 · Group 10（矢量原件）</td><td>封面主视觉、顶栏小标；眼睛跟随鼠标，每 3 秒眨一次眼，点击时 ring 转一圈</td></tr>
+        <tr><td>12 种表情</td><td>Figma「Logo表情」（已取 10 种）</td><td>标注块图标：洞察 excited，风险 sad，决策 curious，备注 peaceful</td></tr>
+        <tr><td>#B5F700 · 黑 · 白</td><td>端内品牌色系</td><td>强调填充、进度、选中态、荧光笔；浅底上不用来做文字色</td></tr>
+        <tr><td>#B5F700 → #29557A 渐变</td><td>端外品牌色系（10/23 降饱和版）</td><td>点阵色、阅读进度条；图表里的第二系列用蓝色</td></tr>
+        <tr><td>角落渐变点阵</td><td>OP2 点阵 + 登录页 demo V2（点阵只在一角亮起）</td><td>封面、答案框、章节分隔带</td></tr>
+        <tr><td>Outfit + 思源黑体</td><td>品牌字体系统</td><td>Outfit 管英文和数字，思源（Noto Sans SC）管中文；以 300 和 500 两个字重为主</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <section class="ch" id="p1" data-toc="Logo 与 IP">
+    <div class="kicker"><span class="no">01</span>Logo & Mascot</div>
+    <h2 class="action">Logo 本身就是 IP：会看、会眨眼、会转</h2>
+    <div class="grid3 wide">
+      <div class="card dark" style="display:grid;place-items:center;min-height:200px"><svg viewBox="0 0 300 80" width="230" fill="#B5F700"><svg width="80" height="80" viewBox="0 0 121.159 120.53"><use href="#ex-normal"/></svg><svg x="100" y="16" width="190" height="47" viewBox="0 0 200.22 49.54"><use href="#wordmark"/></svg></svg></div>
+      <div class="card" style="display:grid;place-items:center;min-height:200px"><svg viewBox="0 0 300 80" width="230" fill="#0B0C0A" style="color:#0B0C0A"><svg width="80" height="80" viewBox="0 0 121.159 120.53"><use href="#ex-normal"/></svg><svg x="100" y="16" width="190" height="47" viewBox="0 0 200.22 49.54"><use href="#wordmark"/></svg></svg></div>
+      <div class="card" style="display:grid;place-items:center;min-height:200px;background:#B5F700;border-color:#B5F700"><svg viewBox="0 0 121.159 120.53" width="96" fill="#0B0C0A"><use href="#ex-normal"/></svg></div>
+    </div>
+    <div class="grid2 wide" style="margin-top:12px">
+      <div class="callout note" style="margin:0"><svg class="ex" viewBox="0 0 121.159 120.53" fill="currentColor"><use href="#ex-joyful"/></svg><div><div class="h">动效两因子<small>Motion</small></div><p><b>眨眼</b>：常态，每 3 秒一次（Figma 标注 blink*）。<b>旋转</b>：只在「正在生成 / 切换视图」时出现，一次 1.1 秒。眼睛跟随鼠标的位移不超过 6 个单位。</p></div></div>
+      <div class="callout risk" style="margin:0"><svg class="ex" viewBox="0 0 121.159 120.53" fill="currentColor"><use href="#ex-guilty"/></svg><div><div class="h">商标备注<small>Caution</small></div><p>图形商标仍有注册不下来的风险（10/26 法务会）。若受阻，会在原图形上加字或加配饰；主题里的 logo 用 symbol 统一引用，届时替换一处即可。</p></div></div>
+    </div>
+  </section>
+
+  <section class="ch" id="p2" data-toc="表情系统">
+    <div class="kicker"><span class="no">02</span>Expressions</div>
+    <h2 class="action">12 种表情对应产品场景，文档里只用其中 5 种做语义图标</h2>
+    <div class="exgrid wide" id="exgrid"></div>
+  </section>
+
+  <section class="ch" id="p3" data-toc="色彩">
+    <div class="kicker"><span class="no">03</span>Color</div>
+    <h2 class="action">一个品牌绿、一个延展蓝，其余全是中性色</h2>
+    <p class="lede">点击色块复制色值。浅色模式下，绿色只做填充，文字强调改用深橄榄色 <code class="num">#4D6B00</code>（对比度 6.4:1）。</p>
+    <div class="grid3 wide" id="swatches"></div>
+    <div class="card wide" style="margin-top:12px;padding:0;overflow:hidden"><div style="height:46px;background:var(--grad)"></div><div style="padding:10px 14px;font-size:12.5px;color:var(--ink-3);display:flex;justify-content:space-between"><span class="num">#B5F700</span><span>端外渐变 · 点阵与进度条专用</span><span class="num">#29557A</span></div></div>
+    <h3>图表配色规则</h3>
+    <div class="tbl-wrap wide"><table class="t"><thead><tr><th>角色</th><th>浅色</th><th>深色</th><th>规则</th></tr></thead><tbody>
+      <tr><td>焦点系列</td><td><span class="status" style="--x:0"><i style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#9BD400"></i></span> <span class="num">#9BD400</span></td><td><span class="num">#B5F700</span></td><td>每张图最多一个焦点，用来承载标题的结论</td></tr>
+      <tr><td>对比系列</td><td><span class="num">#29557A</span></td><td><span class="num">#4F86B3</span></td><td>第二系列、基准线、「其他」</td></tr>
+      <tr><td>背景系列</td><td><span class="num">#C6CBBE</span></td><td><span class="num">#3A4035</span></td><td>非焦点数据统一灰掉</td></tr>
+      <tr><td>越线 / 风险</td><td><span class="num">#C27A0E</span></td><td><span class="num">#F0A12E</span></td><td>琥珀色只表示越线或当天必须处理</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section class="ch" id="p4" data-toc="字体">
+    <div class="kicker"><span class="no">04</span>Type</div>
+    <h2 class="action">标题用细体讲结论，正文用常规体，数字一律等宽</h2>
+    <div class="typescale wide">
+      <div><code>Display · 300 · 56</code><span style="font:300 52px/1.1 var(--font-zh)">投资的艺术</span></div>
+      <div><code>Action title · 500 · 30</code><span style="font:500 28px/1.3 var(--font-zh)">瓶颈不在获客，而在首周价值兑现</span></div>
+      <div><code>Lede · 300 · 18</code><span style="font:300 18px var(--font-zh);color:var(--ink-2)">灰度两周的漏斗前半段健康，问题集中在首问之后。</span></div>
+      <div><code>Body · 400 · 15.5</code><span>正文行高 1.75，单栏宽度不超过 740px，中英文之间留一个空格。</span></div>
+      <div><code>KPI · Outfit 300 · 34</code><span class="num" style="font:300 34px var(--font-en)">62% · $24 · 1.8</span></div>
+      <div><code>Eyebrow · Outfit 500 · 12</code><span style="font:500 12px var(--font-en);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)">Executive Summary</span></div>
+    </div>
+  </section>
+
+  <section class="ch" id="p5" data-toc="点阵生成器">
+    <div class="kicker"><span class="no">05</span>Dot Matrix</div>
+    <h2 class="action">点阵只在一个角上亮起，越远越暗、越偏蓝</h2>
+    <div class="play wide">
+      <div class="stage"><canvas id="playDots"></canvas></div>
+      <div class="card">
+        <label>构图</label>
+        <div class="tabs" id="playMode"><button aria-selected="true" data-m="tr">右上</button><button aria-selected="false" data-m="bl">左下</button><button aria-selected="false" data-m="diag">对角</button></div>
+        <label>点距 <span class="num" id="gapV">7</span>px</label><input type="range" id="gap" min="4" max="14" value="7">
+        <label>亮度 <span class="num" id="gainV">1.0</span></label><input type="range" id="gain" min="5" max="16" value="10">
+        <label>扩散范围</label><input type="range" id="reach" min="4" max="16" value="10">
+        <label>流动速度</label><input type="range" id="speed" min="0" max="20" value="6">
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="p6" data-toc="组件清单">
+    <div class="kicker"><span class="no">06</span>Components</div>
+    <h2 class="action">管理咨询文档的 20 个组件，全部在示例文档里可以看到</h2>
+    <ul class="inv wide">
+      <li>封面 KV（角落渐变点阵 + 会动的 logo）<code>.cover</code></li>
+      <li>文档信息条：状态、决策时间、阅读时长、负责人 <code>.docmeta</code></li>
+      <li>行动标题，整句写结论 <code>h2.action</code></li>
+      <li>章节编号眉标 <code>.kicker</code></li>
+      <li>答案先行框 <code>.answer</code></li>
+      <li>SCQA 四格 <code>.scqa</code></li>
+      <li>编号建议，右侧带量化影响 <code>.recs</code></li>
+      <li>待拍板框，含决策人和截止时间 <code>.decide</code></li>
+      <li>KPI 卡，含环比和迷你走势 <code>.kpi</code></li>
+      <li>图表容器：结论标题、单位、来源、口径 <code>figure.chart</code></li>
+      <li>漏斗、矩阵、排序条、瀑布、情景折线</li>
+      <li>情景切换标签 <code>.tabs</code></li>
+      <li>敏感性热力表 <code>.heat</code></li>
+      <li>标注块，配表情图标 <code>.callout</code></li>
+      <li>折叠块，含「全部展开」<code>details.fold</code></li>
+      <li>可排序表格，含状态灯和 Harvey ball <code>table.t</code></li>
+      <li>可折叠议题树 <code>.tree</code></li>
+      <li>方案对比卡，标出推荐项 <code>.opts</code></li>
+      <li>甘特路线图，含里程碑和今天线 <code>.gantt</code></li>
+      <li>用户原声、脚注悬浮、So what 收束、点阵分隔带</li>
+    </ul>
+  </section>
+
+  <section class="ch" id="p7" data-toc="使用守则">
+    <div class="kicker"><span class="no">07</span>Do & Don't</div>
+    <h2 class="action">守则</h2>
+    <div class="dodont wide">
+      <div class="card"><h5 style="color:var(--pos)">DO</h5><ul>
+        <li>每个 h2 都写成一句结论，读者只看标题也能拿到主线</li>
+        <li>每张图只留一个绿色焦点，其余数据灰掉</li>
+        <li>图表下方必须写来源和口径；示例数据要明确标出来</li>
+        <li>封面和答案框用暗色 KV，正文默认浅色，便于长时间阅读</li>
+        <li>Logo 只从 symbol 引用 Figma 原矢量</li>
+      </ul></div>
+      <div class="card"><h5 style="color:var(--neg)">DON'T</h5><ul>
+        <li>不用水晶、玻璃、外发光质感（10/15 与 10/26 两次否掉）</li>
+        <li>浅底上不用 #B5F700 做文字色</li>
+        <li>不自己画 logo，也不改眼睛的比例</li>
+        <li>琥珀色不做装饰，只表示越线</li>
+        <li>文案不写成交易向（盯盘、个股、下单），Allsum 是泛金融 personal agent</li>
+      </ul></div>
+    </div>
+    <div class="foot"><span>Allsum Doc Theme v0.1</span><span>12 款 Figma 原版表情</span></div>
+  </section>
+</article>
+</main>
+</div>
+
+<div class="tip" id="tip"></div>
+<div class="toast" id="toast"><svg viewBox="0 0 121.159 120.53" fill="currentColor"><use href="#ex-happy"/></svg><span></span></div>
+
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function S(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function T(parent,x,y,txt,attrs={}){const t=S('text',Object.assign({x,y},attrs),parent);t.textContent=txt;return t}
+
+/* ---------- 主题 ---------- */
+const root=document.documentElement;
+function setTheme(t){root.dataset.theme=t;store.set('allsum-theme',t)}
+setTheme(store.get('allsum-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+const toggleTheme=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
+$('#themeBtn').onclick=toggleTheme; $('#themeBtn2').onclick=toggleTheme;
+
+/* ---------- 吉祥物 logo：眼睛跟随 / 眨眼 / 旋转 ---------- */
+const EX=38.68,EY=51;
+function buildMascot(svg){
+  svg.setAttribute('fill','currentColor');
+  const ring=S('g',{class:'ring'},svg); S('use',{href:'#ring',width:121.159,height:120.53},ring);
+  const eyes=S('g',{transform:`translate(${EX} ${EY})`},svg);
+  const inner=S('g',{class:'eyes-in'},eyes); S('use',{href:'#eyes',width:43.8,height:18.04},inner);
+  svg._eyes=eyes;
+  svg.addEventListener('click',()=>spin(svg));
+  return svg;
+}
+function spin(svg){svg.classList.remove('spin');void svg.getBBox();svg.classList.add('spin');setTimeout(()=>svg.classList.remove('spin'),1200)}
+const mascots=[buildMascot($('#bigMascot')),buildMascot($('#miniMascot'))];
+if(!reduce) addEventListener('pointermove',e=>{
+  for(const m of mascots){const r=m.getBoundingClientRect();if(!r.width)continue;
+    const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(6,d/40);
+    m._eyes.setAttribute('transform',`translate(${(EX+dx/d*k).toFixed(2)} ${(EY+dy/d*k*.8).toFixed(2)})`)}
+},{passive:true});
+
+/* ---------- 点阵渲染器 ---------- */
+const G=[181,247,0],B=[41,85,122];
+function mix(a,b,t){return a.map((v,i)=>Math.round(v+(b[i]-v)*t))}
+/* 角落渐变点阵：参考 VI 延展稿登录页 demo V2 —— 点阵铺满但只在一个角上亮起，越远越暗、越偏蓝 */
+const CORNERS={tr:[[1,0]],bl:[[0,1]],br:[[1,1]],tl:[[0,0]],diag:[[1,0],[0,1]]};
+function field(mode,x,y,w,h,t,reach){
+  let best=9;for(const [ax,ay] of (CORNERS[mode]||CORNERS.tr)){const d=Math.hypot((x/w-ax)*(w/Math.max(w,h)),(y/h-ay)*(h/Math.max(w,h))*1.15);if(d<best)best=d}
+  const n=best/reach;if(n>=1)return {v:0,c:1,n};
+  let v=Math.pow(1-n,1.25)*(0.88+0.12*Math.sin(n*16-t*1.2+x*.004));
+  return {v,c:Math.min(1,n*1.15),n};
+}
+function Dots(canvas,opt){
+  const o=Object.assign({mode:'tr',gap:7,gain:1,speed:.6,reach:.9},opt);
+  const ctx=canvas.getContext('2d');let w=0,h=0,dpr=1,t=Math.random()*10,vis=true,raf=0,last=0;
+  function size(){const r=canvas.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);w=r.width;h=r.height;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
+  function draw(){ctx.clearRect(0,0,w,h);const g=o.gap,maxr=g*.36;
+    for(let y=g/2;y<h;y+=g)for(let x=g/2;x<w;x+=g){const f=field(o.mode,x,y,w,h,t,o.reach);const v=Math.min(1,f.v*o.gain);if(v<0.015)continue;
+      const col=mix(G,B,f.c);ctx.fillStyle=`rgba(${col[0]},${col[1]},${col[2]},${Math.min(1,v*1.1).toFixed(3)})`;
+      ctx.beginPath();ctx.arc(x,y,maxr*(0.45+0.55*Math.pow(v,.6)),0,6.283);ctx.fill()}}
+  function loop(ts){raf=requestAnimationFrame(loop);if(!vis||ts-last<50)return;last=ts;t+=0.05*o.speed;draw()}
+  new ResizeObserver(size).observe(canvas);
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(canvas);
+  if(!reduce&&o.speed>0)raf=requestAnimationFrame(loop);
+  return {set(p){Object.assign(o,p);draw();if(!raf&&!reduce&&o.speed>0)raf=requestAnimationFrame(loop)}};
+}
+Dots($('#coverDots'),{mode:'tr',gap:6,speed:.6,reach:.95,gain:1.35});
+$$('canvas[data-dots]').forEach(c=>Dots(c,{mode:c.dataset.dots,gap:5,speed:.5,reach:+(c.dataset.reach||.9)}));
+if($('#playDots')){const play=Dots($('#playDots'),{mode:'tr',gap:6,speed:.6,reach:.95,gain:1.35});
+$$('#playMode button').forEach(b=>b.onclick=()=>{$$('#playMode button').forEach(x=>x.setAttribute('aria-selected',x===b));play.set({mode:b.dataset.m})});
+$('#gap').oninput=e=>{$('#gapV').textContent=e.target.value;play.set({gap:+e.target.value})};
+$('#gain').oninput=e=>{$('#gainV').textContent=(e.target.value/10).toFixed(1);play.set({gain:e.target.value/10*1.35})};
+$('#reach').oninput=e=>play.set({reach:e.target.value/10*.95});
+$('#speed').oninput=e=>play.set({speed:e.target.value/10});}
+
+/* ---------- 视图切换 / 目录 / 滚动监听 ---------- */
+let view='doc',spy;
+function buildToc(){
+  const art=$('#view-'+view),ol=$('#tocList');ol.innerHTML='';
+  $$('section[data-toc]',art).forEach(s=>{const no=$('.kicker .no',s)?.textContent||'';
+    const li=document.createElement('li');li.innerHTML=`<a href="#${s.id}"><span class="n">${no}</span><span>${s.dataset.toc}</span></a>`;ol.appendChild(li)});
+  if(spy)spy.disconnect();
+  spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){$$('#tocList a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));$('#curSec').textContent='· '+e.target.dataset.toc}})},{rootMargin:'-30% 0px -60% 0px'});
+  $$('section[data-toc]',art).forEach(s=>spy.observe(s));
+}
+function setView(v,scroll){if(!$('#view-'+v))v='doc';view=v;$('#view-doc').hidden=v!=='doc';if($('#view-spec'))$('#view-spec').hidden=v!=='spec';
+  $$('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));buildToc();mascots.forEach(spin);
+  if(scroll)$('.shell').scrollIntoView({behavior:reduce?'auto':'smooth'})}
+$$('.seg button').forEach(b=>b.onclick=()=>{setView(b.dataset.view,true);history.replaceState(null,'',b.dataset.view==='spec'?'#spec':'#')});
+setView(location.hash==='#spec'?'spec':'doc',false);
+
+const topbar=$('#topbar'),prog=$('#prog'),cover=$('#cover');
+addEventListener('scroll',()=>{const y=scrollY,ch=cover.offsetHeight;topbar.classList.toggle('show',y>ch-80);
+  const max=document.body.scrollHeight-innerHeight-ch;prog.style.width=Math.max(0,Math.min(100,(y-ch)/max*100))+'%'},{passive:true});
+
+/* 阅读时长 */
+if($('#readMin'))$('#readMin').textContent=Math.max(1,Math.round($('#view-doc').innerText.replace(/\s/g,'').length/450));
+
+/* 标题锚点 */
+$$('h2.action').forEach(h=>{const s=h.closest('section');if(!s)return;const a=document.createElement('a');a.className='anchor';a.href='#'+s.id;a.textContent='#';a.title='复制本节链接';
+  a.onclick=e=>{e.preventDefault();const url=location.href.split('#')[0]+'#'+s.id;navigator.clipboard?.writeText(url).then(()=>toast('已复制本节链接'),()=>toast('复制失败'));history.replaceState(null,'','#'+s.id);s.scrollIntoView()};h.prepend(a)});
+function toast(msg){const t=$('#toast');$('span',t).textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1600)}
+
+/* 折叠：全部展开 */
+let allOpen=false;
+function expandAll(){allOpen=!allOpen;$$('#view-'+view+' details.fold').forEach(d=>d.open=allOpen);$('#expandAll').lastChild.textContent=allOpen?'收起全部折叠块':'展开全部折叠块'}
+$('#expandAll').onclick=expandAll;
+addEventListener('beforeprint',()=>$$('details.fold').forEach(d=>d.open=true));
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea')||e.metaKey||e.ctrlKey)return;if(e.key==='t'||e.key==='T')toggleTheme();if(e.key==='e'||e.key==='E')expandAll()});
+
+/* 议题树 */
+$$('.tree .node button').forEach(b=>b.onclick=()=>{const li=b.closest('li');li.classList.toggle('closed');b.textContent=li.classList.contains('closed')?'+':'−'});
+
+/* 可排序表格 */
+$$('table.sortable th[data-sort]').forEach((th,i)=>th.onclick=()=>{const tb=th.closest('table').tBodies[0],idx=[...th.parentNode.children].indexOf(th),num=th.dataset.sort==='num';
+  const dir=th.getAttribute('aria-sort')==='ascending'?-1:1;$$('th',th.parentNode).forEach(x=>x.removeAttribute('aria-sort'));th.setAttribute('aria-sort',dir>0?'ascending':'descending');
+  [...tb.rows].sort((a,b)=>{const x=a.cells[idx].innerText.trim(),y=b.cells[idx].innerText.trim();return (num?(parseFloat(x.replace(/,/g,''))-parseFloat(y.replace(/,/g,''))):x.localeCompare(y,'zh'))*dir}).forEach(r=>tb.appendChild(r))});
+
+/* tooltip */
+const tip=$('#tip');
+function showTip(e,html){tip.innerHTML=html;tip.classList.add('on');const x=Math.min(innerWidth-tip.offsetWidth-12,e.clientX+14),y=Math.max(8,e.clientY-tip.offsetHeight-12);tip.style.left=x+'px';tip.style.top=y+'px'}
+function hideTip(){tip.classList.remove('on')}
+function hov(el,html){el.classList.add('hov');el.addEventListener('pointermove',e=>showTip(e,html));el.addEventListener('pointerleave',hideTip)}
+
+/* 脚注悬浮 */
+$$('sup.fn').forEach(s=>{const t=$('#fn-'+s.dataset.fn)?.textContent||'';s.tabIndex=0;s.addEventListener('pointermove',e=>showTip(e,t));s.addEventListener('pointerleave',hideTip);s.addEventListener('focus',e=>{const r=s.getBoundingClientRect();showTip({clientX:r.left,clientY:r.top},t)});s.addEventListener('blur',hideTip)});
+
+/* ---------- 图表引擎：<svg class="c" data-chart="类型"><script type="application/json">{配置}<\/script></svg> ---------- */
+const fmt=n=>typeof n==='number'?n.toLocaleString('en-US'):n;
+const VW=960;
+const niceStep=r=>{const p=Math.pow(10,Math.floor(Math.log10(r||1))),m=r/p;return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p};
+function spec(el){const j=el.querySelector('script[type="application/json"]');try{return j?JSON.parse(j.textContent):JSON.parse(el.dataset.spec||'{}')}catch(e){console.error('chart spec JSON 错误',el,e);return null}}
+const CH={};
+// 迷你走势：<svg data-spark="1,2,3" data-color="focus|mute">
+$$('svg[data-spark]').forEach(svg=>{const v=svg.dataset.spark.split(',').map(Number),w=200,h=30,mn=Math.min(...v),mx=Math.max(...v);svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('preserveAspectRatio','none');
+  const pts=v.map((y,i)=>[i/(v.length-1)*(w-6)+3,h-4-(y-mn)/((mx-mn)||1)*(h-8)]);const col=svg.dataset.color==='focus'?'var(--c-focus)':'var(--c-3)';
+  S('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',style:`stroke:${col}`,'stroke-width':2,'vector-effect':'non-scaling-stroke','stroke-linejoin':'round'},svg);
+  const l=pts.at(-1);S('circle',{cx:l[0],cy:l[1],r:3,style:`fill:${col}`},svg)});
+
+/* funnel {rows:[[标签,数值]], focus:索引, note:"标注文字"} */
+CH.funnel=(svg,o)=>{const d=o.rows,L=o.labelWidth||130,R=860,rh=46,gap=12,max=d[0][1];svg.setAttribute('viewBox',`0 0 ${VW} ${d.length*(rh+gap)+10}`);
+  d.forEach(([k,v],i)=>{const y=6+i*(rh+gap),w=Math.max(2,(R-L)*v/max),focus=i===o.focus;
+    T(svg,L-14,y+rh/2+4,k,{'text-anchor':'end',class:focus?'lab-strong':''});
+    const r=S('rect',{x:L,y,width:w,height:rh,rx:4,style:`fill:${focus?'var(--c-focus)':'var(--c-mute)'}`},svg);
+    const vt=T(svg,L+w+10,y+rh/2+5,(o.prefix||'')+fmt(v)+(o.suffix||''),{class:'num lab-strong'});let x2=L+w+10+String(fmt(v)).length*8.6+14;
+    if(i){T(svg,x2,y+rh/2+5,`(${Math.round(v/d[i-1][1]*100)}%)`,{class:focus?'anno':''});x2+=56}
+    if(focus&&o.note)T(svg,x2+10,y+rh/2+5,'← '+o.note,{class:'anno'});
+    hov(r,`<b>${k}</b><div class="tv">${fmt(v)}</div>${i?`环节转化 ${Math.round(v/d[i-1][1]*100)}% · 累计 ${(v/max*100).toFixed(1)}%`:'起点'}`)})};
+
+/* hbar {rows:[[标签,数值]], sort:"asc|desc", focus:[索引…] 或 focusTop:N, prefix:"$", suffix:"", max, ref:{value,label}} */
+CH.hbar=(svg,o)=>{let d=o.rows.slice();if(o.sort==='asc')d.sort((a,b)=>a[1]-b[1]);if(o.sort==='desc')d.sort((a,b)=>b[1]-a[1]);
+  const L=o.labelWidth||150,R=880,rh=30,g=12,max=o.max||Math.max(...d.map(r=>r[1]))*1.08,sx=v=>L+v/max*(R-L),H=d.length*(rh+g)+(o.ref?30:6);svg.setAttribute('viewBox',`0 0 ${VW} ${H}`);
+  const isF=i=>o.focusTop?i<o.focusTop:(o.focus||[]).includes(i);
+  d.forEach(([k,v],i)=>{const y=4+i*(rh+g),f=isF(i);T(svg,L-12,y+rh/2+4,k,{'text-anchor':'end',class:f?'lab-strong':''});
+    const r=S('rect',{x:L,y,width:Math.max(2,sx(v)-L),height:rh,rx:4,style:`fill:${f?'var(--c-focus)':'var(--c-mute)'}`},svg);
+    T(svg,sx(v)+8,y+rh/2+5,(o.prefix||'')+fmt(v)+(o.suffix||''),{class:'num '+(f?'lab-strong':'')});hov(r,`<b>${k}</b><div class="tv">${o.prefix||''}${fmt(v)}${o.suffix||''}</div>`)});
+  if(o.ref){const x=sx(o.ref.value);S('line',{x1:x,x2:x,y1:0,y2:d.length*(rh+g),style:'stroke:var(--ink)','stroke-dasharray':'4 4'},svg);T(svg,x+6,H-6,o.ref.label,{class:'anno'})}};
+
+/* matrix {x:{label,max}, y:{label,max}, split:[x,y], quads:["左上","右上","左下","右下"], focusQuad:"tl", points:[[名称,x,y,大小,"悬停说明"]]} */
+CH.matrix=(svg,o)=>{svg.setAttribute('viewBox',`0 0 ${VW} 460`);const xm=o.x.max||10,ym=o.y.max||10,[spx,spy]=o.split||[xm/2,ym/2],L=70,R=930,Tp=20,Bt=410,sx=v=>L+(v/xm)*(R-L),sy=v=>Bt-(v/ym)*(Bt-Tp);
+  const fq=o.focusQuad||'tl',inF=(x,y)=>({tl:x<=spx&&y>=spy,tr:x>spx&&y>=spy,bl:x<=spx&&y<spy,br:x>spx&&y<spy})[fq];
+  const qr={tl:[L,Tp,sx(spx)-L,sy(spy)-Tp],tr:[sx(spx),Tp,R-sx(spx),sy(spy)-Tp],bl:[L,sy(spy),sx(spx)-L,Bt-sy(spy)],br:[sx(spx),sy(spy),R-sx(spx),Bt-sy(spy)]}[fq];
+  S('rect',{x:qr[0],y:qr[1],width:qr[2],height:qr[3],style:'fill:color-mix(in srgb,var(--brand) 12%,transparent)'},svg);
+  for(let i=0;i<=4;i++){S('line',{x1:L+i*(R-L)/4,x2:L+i*(R-L)/4,y1:Tp,y2:Bt,class:'gl'},svg);S('line',{x1:L,x2:R,y1:Tp+i*(Bt-Tp)/4,y2:Tp+i*(Bt-Tp)/4,class:'gl'},svg)}
+  S('line',{x1:sx(spx),x2:sx(spx),y1:Tp,y2:Bt,class:'ax'},svg);S('line',{x1:L,x2:R,y1:sy(spy),y2:sy(spy),class:'ax'},svg);
+  const q=o.quads||['','','',''];[['tl',L+12,Tp+22],['tr',sx(spx)+12,Tp+22],['bl',L+12,Bt-12],['br',sx(spx)+12,Bt-12]].forEach(([k,x,y],i)=>q[i]&&T(svg,x,y,q[i],{class:k===fq?'anno':'',style:'font-size:13px;letter-spacing:.06em'}));
+  T(svg,(L+R)/2,Bt+34,o.x.label+' →',{'text-anchor':'middle'});T(svg,22,(Tp+Bt)/2,o.y.label+' →',{'text-anchor':'middle',transform:`rotate(-90 22 ${(Tp+Bt)/2})`});
+  o.points.forEach(([k,x,y,size=10,tipx])=>{const f=inF(x,y),cx=sx(x),cy=sy(y),r=6+size*0.9;
+    const c=S('circle',{cx,cy,r,style:`fill:${f?'var(--c-focus)':'var(--c-2)'};fill-opacity:${f?.9:.55};stroke:var(--surface);stroke-width:2`},svg);
+    T(svg,cx+r+6,cy+4,k,{class:f?'lab-strong':''});hov(c,`<b>${k}</b><br>${o.y.label} <span class="num">${y}</span> · ${o.x.label} <span class="num">${x}</span>${tipx?'<br>'+tipx:''}`)})};
+
+/* waterfall {steps:[[标签,数值,"total"?]], unit:"%", focus:索引, note:"焦点上方标注", max} */
+CH.waterfall=(svg,o)=>{svg.setAttribute('viewBox',`0 0 ${VW} 340`);const d=o.steps,u=o.unit||'';let acc=0,mx=0;d.forEach(([,v,t])=>{acc=t?v:acc+v;mx=Math.max(mx,acc)});
+  const max=o.max||Math.ceil(mx*1.15),L=60,R=930,Tp=30,Bt=290,sy=v=>Bt-v/max*(Bt-Tp),step=(R-L)/d.length,bw=step*.56;
+  for(let i=0;i<=4;i++){const v=max*i/4;S('line',{x1:L,x2:R,y1:sy(v),y2:sy(v),class:'gl'},svg);T(svg,L-10,sy(v)+4,(+v.toFixed(1))+u,{'text-anchor':'end',class:'num'})}
+  acc=0;d.forEach(([k,v,t],i)=>{const x=L+i*step+(step-bw)/2;let y0,y1,fill;
+    if(t){y0=0;y1=v;acc=v;fill=i?'var(--ink)':'var(--c-mute)'}else{y0=acc;y1=acc+v;acc=y1;fill=v<0?'var(--neg)':(i===o.focus?'var(--c-focus)':'var(--c-2)')}
+    const top=Math.max(y0,y1),bot=Math.min(y0,y1);const r=S('rect',{x,y:sy(top),width:bw,height:Math.max(1,sy(bot)-sy(top)),rx:3,style:`fill:${fill}`},svg);
+    if(i<d.length-1)S('line',{x1:x+bw,x2:x+step,y1:sy(acc),y2:sy(acc),style:'stroke:var(--line-2)','stroke-dasharray':'3 3'},svg);
+    const lab=t?v+u:(v>0?'+':'')+v;T(svg,x+bw/2,sy(top)-8,lab,{'text-anchor':'middle',class:'num lab-strong'});
+    T(svg,x+bw/2,Bt+22,k,{'text-anchor':'middle',class:i===o.focus?'lab-strong':''});
+    if(i===o.focus&&o.note)T(svg,x+bw/2,sy(top)-30,o.note,{'text-anchor':'middle',class:'anno'});
+    hov(r,`<b>${k}</b><div class="tv">${lab}</div>${t?'':'累计 '+(+acc.toFixed(2))+u}`)})};
+
+/* line {x:["W1",…], series:{键:{name,data:[…]}}, active:"键", unit:"k", target:{value,label}, titles:{键:"切换后的图表标题"}, max}
+   多个系列时自动在图表右上角生成情景切换标签 */
+CH.line=(svg,o)=>{svg.setAttribute('viewBox',`0 0 ${VW} 340`);const keys=Object.keys(o.series),u=o.unit||'',n=o.x.length;
+  const raw=Math.max(...keys.flatMap(k=>o.series[k].data),o.target?o.target.value:0),stp=niceStep(raw/3),mx=o.max||Math.ceil(raw/stp)*stp,L=60,R=860,Tp=20,Bt=290,sx=i=>L+i/(n-1)*(R-L),sy=v=>Bt-v/mx*(Bt-Tp);
+  for(let v=0;v<=mx+1e-9;v+=(o.max?mx/3:stp)){v=+v.toFixed(6);S('line',{x1:L,x2:R,y1:sy(v),y2:sy(v),class:'gl'},svg);T(svg,L-10,sy(v)+4,v+u,{'text-anchor':'end',class:'num'})}
+  const every=Math.ceil(n/12);o.x.forEach((l,i)=>{if(i%every===0||i===n-1)T(svg,sx(i),Bt+22,l,{'text-anchor':'middle',class:'num',style:'font-size:11px'})});
+  if(o.target){S('line',{x1:L,x2:R,y1:sy(o.target.value),y2:sy(o.target.value),style:'stroke:var(--ink)','stroke-dasharray':'5 5'},svg);T(svg,L+8,sy(o.target.value)-8,o.target.label,{class:'anno'})}
+  const G={};keys.forEach(k=>{const s=o.series[k],g=S('g',{},svg);G[k]=g;
+    S('polyline',{points:s.data.map((v,i)=>sx(i)+','+sy(v)).join(' '),fill:'none','stroke-width':2.5,'stroke-linejoin':'round'},g);
+    S('circle',{cx:sx(n-1),cy:sy(s.data.at(-1)),r:4},g);T(g,sx(n-1)+10,sy(s.data.at(-1))+4,s.name+' '+fmt(s.data.at(-1))+u,{class:'num'});
+    s.data.forEach((v,i)=>{const c=S('circle',{cx:sx(i),cy:sy(v),r:9,fill:'transparent'},g);c.addEventListener('pointermove',e=>showTip(e,`<b>${s.name} · ${o.x[i]}</b><div class="tv">${fmt(v)}${u}</div>${o.target?'距目标 '+(v>=o.target.value?'已达成':fmt(+(o.target.value-v).toFixed(2))+u):''}`));c.addEventListener('pointerleave',hideTip)})});
+  const fig=svg.closest('figure'),h4=fig&&fig.querySelector('h4');let tabs=null;
+  if(keys.length>1&&fig){tabs=document.createElement('div');tabs.className='tabs';tabs.setAttribute('role','tablist');tabs.innerHTML=keys.map(k=>`<button role="tab" data-s="${k}">${o.series[k].name}</button>`).join('');fig.querySelector('.ct').appendChild(tabs);
+    tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>sel(b.dataset.s))}
+  function sel(a){keys.forEach(k=>{const on=k===a||keys.length===1,g=G[k],col=on?'var(--c-focus)':'var(--c-mute)';
+    g.querySelector('polyline').setAttribute('style',`stroke:${col}`);g.querySelector('circle').setAttribute('style',`fill:${col}`);g.querySelector('text').setAttribute('class','num'+(on?' lab-strong':''));if(on)svg.appendChild(g)});
+    if(o.titles&&o.titles[a]&&h4)h4.textContent=o.titles[a];if(tabs)tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===a))}
+  sel(o.active||keys[0])};
+
+/* 渲染所有 svg[data-chart] */
+$$('svg.c[data-chart]').forEach(svg=>{const o=spec(svg),fn=CH[svg.dataset.chart];if(!o||!fn)return;svg.querySelector('script')?.remove();try{fn(svg,o)}catch(e){console.error('chart 渲染失败',svg.dataset.chart,e)}});
+
+/* heat：<table class="t heat" data-heat><script type="application/json">{rowHead,rows:[…],cols:[…],values:[[…]],digits:1,mark:{gte:3,symbol:"●"},highlight:[行,列],note:"图例说明"}<\/script></table> */
+$$('table[data-heat]').forEach(tb=>{const o=spec(tb);if(!o)return;const all=o.values.flat(),mn=Math.min(...all),mx=Math.max(...all),dg=o.digits??1;
+  let h=`<thead><tr><th>${o.rowHead||''}</th>`+o.cols.map(c=>`<th class="r num">${c}</th>`).join('')+'</tr></thead><tbody>';
+  o.rows.forEach((r,ri)=>{h+=`<tr><td class="num"><b>${r}</b></td>`;o.values[ri].forEach((v,ci)=>{const a=(v-mn)/((mx-mn)||1),hl=o.highlight&&o.highlight[0]===ri&&o.highlight[1]===ci,mk=o.mark&&v>=o.mark.gte;
+    h+=`<td class="v" style="background:color-mix(in srgb,var(--c-2) ${Math.round(a*85)}%,var(--surface));color:${a>.5?'#fff':'var(--ink)'};${hl?'outline:2px solid var(--c-focus);outline-offset:-3px;':''}">${v.toFixed(dg)}${mk?' '+(o.mark.symbol||'●'):''}</td>`});h+='</tr>'});
+  tb.innerHTML=h+'</tbody>';if(o.note)tb.insertAdjacentHTML('afterend',`<div style="padding:8px 14px;font-size:12px;color:var(--ink-3);border-top:1px solid var(--line)">${o.note}</div>`)});
+
+/* gantt：<div class="gantt wide" data-gantt><script type="application/json">{cols:[["W45","11/02"],…], rows:[[事项,负责人,起列,止列(不含),"f|g|"]], milestones:[[列,"文字","brand?"]], today:{col:0,label:"今天 10/28"}}<\/script></div>
+   f=关键路径(品牌绿) 空=并行(蓝) g=条件触发(虚线) */
+$$('[data-gantt]').forEach(g=>{const o=spec(g);if(!o)return;const n=o.cols.length;g.style.setProperty("--gc",n);
+  let h='<div class="gh l">事项</div>'+o.cols.map(([a,b])=>`<div class="gh">${a}${b?`<br><span style="font-weight:400">${b}</span>`:''}</div>`).join('');
+  o.rows.forEach(([nm,ow,s,e,c])=>{h+=`<div class="gn">${nm}${ow?`<small>${ow}</small>`:''}</div>`;for(let i=0;i<n;i++){h+='<div>';if(i===s)h+=`<span class="bar ${c||''}" style="left:6px;width:calc(${(e-s)*100}% + ${(e-s-1)}px - 12px)"></span>`;h+='</div>'}});
+  if(o.milestones&&o.milestones.length){h+='<div class="gn">里程碑</div>';for(let i=0;i<n;i++){h+='<div>';o.milestones.filter(m=>m[0]===i).forEach(m=>{h+=`<span class="ms" style="left:8px;${m[2]?'background:var(--accent-fill);outline:1.5px solid var(--ink)':''}"></span><span style="position:absolute;left:28px;top:9px;font-size:11.5px;white-space:nowrap">${m[1]}</span>`});h+='</div>'}}
+  g.innerHTML=h;
+  if(o.today){const col=g.children[1+Math.floor(o.today.col)];const now=document.createElement('span');now.className='now';now.dataset.label=o.today.label||'今天';g.style.position='relative';
+    requestAnimationFrame(()=>{const r=col.getBoundingClientRect(),gr=g.getBoundingClientRect();now.style.left=(r.left-gr.left+(o.today.col%1)*r.width-1)+'px';g.appendChild(now)})}});
+
+/* ---------- 表情系统 & 色板 ---------- */
+if($('#exgrid'))(()=>{const ex=[
+  ['normal','日常普通状态 1','默认 logo'],['peaceful','日常普通状态 2','备注 · Note'],['joyful','日常普通状态 3','—'],['happy','日常普通状态 4','完成 / 复制成功提示'],
+  ['excited','生成报告、回答被点赞','洞察 · Insight'],['tired','长时间没有输入','—'],['sad','断网、查询失败','风险 · Risk'],['guilty','长时间没出结果、回答不满意','注意 · Caution'],
+  ['curious','正在输入内容','待决策 · Decision'],['surprised','重大新闻发布','—'],['sleepy','半夜使用 app','—'],['blink','常态下每 3 秒眨一次眼','logo 动效']];
+  $('#exgrid').innerHTML=ex.map(([k,s,u])=>{
+    const viewBox=document.getElementById('ex-'+k).getAttribute('viewBox');
+    return `<div class="exc"><svg viewBox="${viewBox}" fill="currentColor"><use href="#ex-${k}"/></svg><b>${k}</b><span>${s}</span><em>文档用法：${u}</em></div>`;
+  }).join('');
+  const sw=[['品牌绿','#B5F700','强调填充 / 焦点数据 / 进度','#B5F700'],['延展蓝','#29557A','对比系列 / 渐变终点','#29557A'],['墨黑','#000000','封面 / 答案框 / KV','#000000'],['正文墨','#0B0C0A','浅色正文 / 推荐描边','#0B0C0A'],['橄榄字','#4D6B00','浅底上的品牌强调字','#4D6B00'],['纸白','#F5F6F1','浅色页面底','#F5F6F1']];
+  $('#swatches').innerHTML=sw.map(([n,h,u,c])=>`<div class="swatch" data-c="${h}"><div class="chipc" style="background:${c}"></div><div class="info"><b>${n}</b><code>${h}</code><div style="color:var(--ink-3);margin-top:2px">${u}</div></div></div>`).join('');
+  $$('.swatch').forEach(s=>s.onclick=()=>navigator.clipboard?.writeText(s.dataset.c).then(()=>toast('已复制 '+s.dataset.c),()=>toast(s.dataset.c)));
+})();
+})();
+</script>
+</body>
+</html>
